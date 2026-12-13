@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 976">
+<svg class="svg-china" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1134 976">
 <style>
-text {
+.svg-china text {
 	font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
 	font-weight: 700;
 	fill: #111;
@@ -9,14 +9,12 @@ text {
 	user-select: none;
 	pointer-events: none;
 }
-#标题,
-#分数 { font-size: 56px; }
-.fs24 { font-size: 24px; }
-.legend-label { font-size: 22px; }
-.legend-desc { font-size: 16px; font-weight: 600; fill: #222; }
-#地区 path,
-#曾母暗沙,
-.边框 {
+.svg-china .svg-title,
+.svg-china .svg-score { font-size: 56px; }
+.svg-china .fs24 { font-size: 24px; }
+.svg-china .regions path,
+.svg-china #曾母暗沙,
+.svg-china .边框 {
 	fill-rule: evenodd;
 	clip-rule: evenodd;
 	stroke: #000;
@@ -24,24 +22,24 @@ text {
 	stroke-linecap: round;
 	stroke-linejoin: round;
 }
-#地区 path {
+.svg-china .regions path {
 	fill: #FFF;
 	pointer-events: auto;
 	transition: opacity 0.15s ease, filter 0.15s ease;
 }
-#地区 path:hover {
+.svg-china .regions path:hover {
 	filter: brightness(0.95);
 }
-#曾母暗沙,
-.边框 { fill: none; }
-#地区 path[level="5"] { fill: #FF7E7E; }
-#地区 path[level="4"] { fill: #FFB57E; }
-#地区 path[level="3"] { fill: #FFE57E; }
-#地区 path[level="2"] { fill: #A8FFBE; }
-#地区 path[level="1"] { fill: #88AEFF; }
+.svg-china #曾母暗沙,
+.svg-china .边框 { fill: none; }
+.svg-china .regions path[level="5"] { fill: #FF7E7E; }
+.svg-china .regions path[level="4"] { fill: #FFB57E; }
+.svg-china .regions path[level="3"] { fill: #FFE57E; }
+.svg-china .regions path[level="2"] { fill: #A8FFBE; }
+.svg-china .regions path[level="1"] { fill: #88AEFF; }
 </style>
-<text x="425" y="119" id="标题">中国制霸</text>
-<g id="地区">
+<text x="425" y="119" class="svg-title">中国制霸</text>
+<g class="regions">
 	<path id="黑龙江" d="M1100,33v158H894V33H1100z"/>
 	<path id="甘肃" d="M585,191v371H351V191H585z"/>
 	<path id="吉林" d="M894,191v85h206v-85H894z"/>
@@ -127,20 +125,5 @@ text {
 	<text x="711" y="880" class="fs24">澳</text>
 </g>
 <text x="37" y="937" style="font-size:24px;opacity:0.65;">shinsakamisa.com</text>
-<text id="分数" x="35" y="883">分数: 0</text>
-<g id="等级">
-	<path fill="#FF7E7E" d="M983 445h328v52H983Z"/>
-	<path fill="#FFB57E" d="M983 497h328v52H983Z"/>
-	<path fill="#FFE57E" d="M983 549h328v52H983Z"/>
-	<path fill="#A8FFBE" d="M983 601h328v52H983Z"/>
-	<path fill="#88AEFF" d="M983 653h328v52H983Z"/>
-	<path fill="#FFF" d="M983 705h328v52H983Z"/>
-	<path class="边框" d="M983 443h328v316H983Z"/>
-	<text x="999" y="479" class="legend-label">居住5<tspan class="legend-desc">（长期，半年以上）</tspan></text>
-	<text x="999" y="531" class="legend-label">短居4<tspan class="legend-desc">（数周至半年，或经常性前往）</tspan></text>
-	<text x="999" y="583" class="legend-label">游玩3<tspan class="legend-desc">（以旅游或访问为目的的到访）</tspan></text>
-	<text x="999" y="635" class="legend-label">轻游2<tspan class="legend-desc">（日归旅行，或是出差）</tspan></text>
-	<text x="999" y="687" class="legend-label">路过1<tspan class="legend-desc">（这是中转站）</tspan></text>
-	<text x="999" y="739" class="legend-label">没去过</text>
-</g>
+<text class="svg-score" x="35" y="883">分数: 0</text>
 </svg>

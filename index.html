@@ -9,24 +9,30 @@
 </head>
 <body>
   <header class="topbar">
-    <nav class="map-tabs" id="map-tabs" aria-label="地图切换"></nav>
+    <nav class="map-nav" id="map-nav" aria-label="地图导航"></nav>
 
     <div class="stats-badge" id="stats-badge">
       加载中...
     </div>
   </header>
 
-  <main class="stage">
-    <div class="map-container" id="map-container" aria-live="polite"></div>
-  </main>
+  <div class="page-layout">
+    <!-- 长页面多地图纵向展示区 -->
+    <main class="maps-feed" id="maps-feed" aria-live="polite"></main>
+
+    <!-- 右侧吸顶固定的共用颜色与分数说明 -->
+    <aside class="legend-card" aria-label="制霸等级说明">
+      <h2 class="legend-heading">等级说明</h2>
+      <ul class="legend-list" id="legend-list"></ul>
+    </aside>
+  </div>
 
   <!-- 悬停提示（只读模式） -->
   <div class="tooltip" id="tooltip" hidden></div>
 
-  <!-- 编辑模式工具栏（仅在 URL 带 ?edit=1 时显示，方便本人录入并导出 JSON） -->
+  <!-- 编辑模式提示条（仅在 URL 带 ?edit=1 时显示） -->
   <div class="edit-bar" id="edit-bar" hidden>
-    <span>编辑模式（点击地图区域修改等级，完成后复制 JSON 覆盖对应 data 文件）</span>
-    <button type="button" id="btn-copy-json">复制 JSON</button>
+    <span>编辑模式：点击任意地图区域修改等级，然后点击该地图右上角「复制 JSON」</span>
     <button type="button" id="btn-exit-edit">退出编辑</button>
   </div>
 
@@ -46,9 +52,9 @@
   </a>
 
   <footer class="footer">
-    <span id="updated-at"></span>
+    <span>个人足迹展示（只读）</span>
     <span class="sep">·</span>
-    <span>基于 <a href="https://github.com/itorr/china-ex" target="_blank" rel="noopener">itorr/china-ex</a></span>
+    <span>风格参考 <a href="https://github.com/itorr/china-ex" target="_blank" rel="noopener">china-ex</a> &amp; <a href="https://zhung.com.tw/japanex/" target="_blank" rel="noopener">JapanEx</a></span>
   </footer>
 
   <script src="app.js"></script>

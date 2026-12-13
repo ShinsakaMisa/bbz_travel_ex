@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg class="svg-japan" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1134 976">
+<style>
+.svg-japan text {
+	font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+	font-weight: 700;
+	fill: #111;
+	font-size: 22px;
+	user-select: none;
+	pointer-events: none;
+}
+.svg-japan .svg-title,
+.svg-japan .svg-score { font-size: 56px; }
+.svg-japan .fs18 { font-size: 18px; }
+.svg-japan .fs28 { font-size: 28px; }
+.svg-japan .regions path,
+.svg-japan .边框 {
+	fill-rule: evenodd;
+	clip-rule: evenodd;
+	stroke: #000;
+	stroke-width: 4;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.svg-japan .regions path {
+	fill: #FFF;
+	pointer-events: auto;
+	transition: filter 0.15s ease;
+}
+.svg-japan .regions path:hover {
+	filter: brightness(0.95);
+}
+.svg-japan .边框 { fill: none; }
+.svg-japan .regions path[level="5"] { fill: #FF7E7E; }
+.svg-japan .regions path[level="4"] { fill: #FFB57E; }
+.svg-japan .regions path[level="3"] { fill: #FFE57E; }
+.svg-japan .regions path[level="2"] { fill: #A8FFBE; }
+.svg-japan .regions path[level="1"] { fill: #88AEFF; }
+</style>
+<text x="64" y="130" class="svg-title">日本制霸</text>
+<text class="svg-score" x="64" y="210">分数: 0</text>
+<text x="66" y="256" style="font-size:24px;opacity:0.65;">shinsakamisa.com</text>
+<g class="regions">
+	<!-- 北海道 -->
+	<path id="北海道" d="M940,34 h68 v34 h90 v96 h-48 v52 h-142 v52 h-58 v-68 h36 v-38 h-46 v-66 h100 V34 Z"/>
+	<!-- 东北 -->
+	<path id="青森" d="M840,294 h48 v22 h38 v-22 h66 v64 H840 V294 Z"/>
+	<path id="秋田" d="M822,358 h94 v84 h-94 V358 Z"/>
+	<path id="岩手" d="M916,358 h106 v98 h-106 V358 Z"/>
+	<path id="山形" d="M822,442 h94 v14 h18 v52 h-112 V442 Z"/>
+	<path id="宫城" d="M934,456 h82 v62 h-82 V456 Z"/>
+	<path id="福岛" d="M822,508 h112 v10 h76 v62 h-188 V508 Z"/>
+	<!-- 关东 -->
+	<path id="群马" d="M794,580 h80 v72 h-80 V580 Z"/>
+	<path id="栃木" d="M874,580 h74 v72 h-74 V580 Z"/>
+	<path id="茨城" d="M948,580 h62 v104 h-62 V580 Z"/>
+	<path id="埼玉" d="M794,652 h154 v48 h-154 V652 Z"/>
+	<path id="千叶" d="M948,684 h74 v86 h-34 v36 h-40 V684 Z"/>
+	<path id="东京" d="M824,700 h124 v40 h-124 V700 Z"/>
+	<path id="神奈川" d="M824,740 h102 v46 h-36 v-12 h-66 V740 Z"/>
+	<!-- 中部 -->
+	<path id="新潟" d="M766,472 h56 v108 h-28 v22 h-92 v-54 h64 V472 Z"/>
+	<path id="石川" d="M604,506 h32 v72 h4 v68 h-54 v-68 h18 V506 Z"/>
+	<path id="富山" d="M640,578 h62 v68 h-62 V578 Z"/>
+	<path id="长野" d="M702,602 h92 v98 h-26 v46 h-66 V602 Z"/>
+	<path id="岐阜" d="M626,646 h76 v100 h-76 V646 Z"/>
+	<path id="福井" d="M530,680 h56 v-34 h40 v66 h-96 V680 Z"/>
+	<path id="山梨" d="M768,700 h56 v46 h-56 V700 Z"/>
+	<path id="爱知" d="M642,746 h70 v62 h-30 v-14 h-40 V746 Z"/>
+	<path id="静冈" d="M712,746 h112 v54 h-24 v22 h-24 v-22 h-64 V746 Z"/>
+	<!-- 近畿 / 关西 -->
+	<path id="滋贺" d="M548,712 h78 v34 h-30 v50 h-48 V712 Z"/>
+	<path id="京都" d="M484,688 h46 v24 h18 v84 h-64 V688 Z"/>
+	<path id="兵库" d="M422,704 h62 v118 h-62 V704 Z"/>
+	<path id="大阪" d="M484,796 h46 v60 h-46 V796 Z"/>
+	<path id="奈良" d="M530,796 h48 v60 h-48 V796 Z"/>
+	<path id="三重" d="M596,746 h46 v76 h-24 v58 h-40 v-84 h18 V746 Z"/>
+	<path id="和歌山" d="M484,856 h94 v42 h-66 v-12 h-28 V856 Z"/>
+	<!-- 中国 -->
+	<path id="鸟取" d="M360,704 h62 v52 h-62 V704 Z"/>
+	<path id="岛根" d="M284,720 h76 v36 h-16 v16 h-60 V720 Z"/>
+	<path id="冈山" d="M354,756 h68 v66 h-68 V756 Z"/>
+	<path id="广岛" d="M284,772 h60 v-16 h10 v66 h-70 V772 Z"/>
+	<path id="山口" d="M228,744 h56 v78 h-56 V744 Z"/>
+	<!-- 四国 -->
+	<path id="香川" d="M356,842 h68 v42 h-68 V842 Z"/>
+	<path id="爱媛" d="M274,854 h82 v52 h-42 v14 h-40 V854 Z"/>
+	<path id="德岛" d="M368,884 h64 v56 h-64 V884 Z"/>
+	<path id="高知" d="M274,920 h40 v-14 h42 v-22 h12 v56 h20 v14 h-114 V920 Z"/>
+	<!-- 九州・冲绳 -->
+	<path id="福冈" d="M112,760 h96 v48 h-96 V760 Z"/>
+	<path id="佐贺" d="M62,776 h50 v44 h-50 V776 Z"/>
+	<path id="长崎" d="M36,808 h26 v12 h46 v46 h-72 V808 Z"/>
+	<path id="大分" d="M144,808 h68 v54 h-68 V808 Z"/>
+	<path id="熊本" d="M108,808 h36 v54 h10 v44 h-46 V808 Z"/>
+	<path id="宫崎" d="M154,862 h58 v66 h-58 V862 Z"/>
+	<path id="鹿儿岛" d="M94,906 h60 v22 h38 v32 h-98 V906 Z"/>
+	<path id="冲绳" d="M74,616 h32 v-14 h60 v38 h-32 v14 h-60 V616 Z"/>
+</g>
+<!-- 冲绳框线 -->
+<path class="边框" d="M36,684 h166 v-124"/>
+<g id="地名" text-anchor="middle">
+	<!-- 北海道 -->
+	<text x="974" y="148" class="fs28">北海道</text>
+	<!-- 东北 -->
+	<text x="916" y="343">青森</text>
+	<text x="869" y="408">秋田</text>
+	<text x="969" y="416">岩手</text>
+	<text x="874" y="484">山形</text>
+	<text x="975" y="495">宫城</text>
+	<text x="916" y="556">福岛</text>
+	<!-- 关东 -->
+	<text x="834" y="624">群马</text>
+	<text x="911" y="624">栃木</text>
+	<text x="979" y="628">茨</text>
+	<text x="979" y="654">城</text>
+	<text x="871" y="684">埼玉</text>
+	<text x="982" y="734">千</text>
+	<text x="982" y="760">叶</text>
+	<text x="886" y="728">东京</text>
+	<text x="875" y="766" class="fs18">神奈川</text>
+	<!-- 中部 -->
+	<text x="768" y="580">新潟</text>
+	<text x="613" y="620">石川</text>
+	<text x="671" y="620">富山</text>
+	<text x="742" y="676">长野</text>
+	<text x="664" y="704">岐阜</text>
+	<text x="582" y="704">福井</text>
+	<text x="796" y="731" class="fs18">山梨</text>
+	<text x="677" y="782">爱知</text>
+	<text x="768" y="782">静冈</text>
+	<!-- 近畿 / 关西 -->
+	<text x="580" y="746" class="fs18">滋贺</text>
+	<text x="516" y="758">京都</text>
+	<text x="453" y="758">兵</text>
+	<text x="453" y="784">库</text>
+	<text x="507" y="822" class="fs18">大</text>
+	<text x="507" y="844" class="fs18">阪</text>
+	<text x="554" y="822" class="fs18">奈</text>
+	<text x="554" y="844" class="fs18">良</text>
+	<text x="612" y="786" class="fs18">三</text>
+	<text x="612" y="808" class="fs18">重</text>
+	<text x="536" y="883" class="fs18">和歌山</text>
+	<!-- 中国 -->
+	<text x="391" y="738" class="fs18">鸟取</text>
+	<text x="322" y="754" class="fs18">岛根</text>
+	<text x="388" y="796">冈山</text>
+	<text x="319" y="804">广岛</text>
+	<text x="256" y="778">山</text>
+	<text x="256" y="804">口</text>
+	<!-- 四国 -->
+	<text x="390" y="871" class="fs18">香川</text>
+	<text x="315" y="888">爱媛</text>
+	<text x="400" y="920">德岛</text>
+	<text x="330" y="945">高知</text>
+	<!-- 九州・冲绳 -->
+	<text x="160" y="792">福冈</text>
+	<text x="87" y="806" class="fs18">佐贺</text>
+	<text x="72" y="850" class="fs18">长崎</text>
+	<text x="178" y="843">大分</text>
+	<text x="128" y="856" class="fs18">熊</text>
+	<text x="128" y="878" class="fs18">本</text>
+	<text x="183" y="902">宫崎</text>
+	<text x="138" y="945" class="fs18">鹿儿岛</text>
+	<text x="120" y="636">冲绳</text>
+</g>
+</svg>

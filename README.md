@@ -1,21 +1,23 @@
 # bbz_travel_ex
 
-个人旅行足迹 / 制霸地图只读展示站（支持单页多地图扩展），配合个人博客 [shinsakamisa.com](https://shinsakamisa.com) 使用。
+个人旅行足迹 / 制霸地图只读展示站（单页长滚动多地图，统一颜色与等级说明），配合个人博客 [shinsakamisa.com](https://shinsakamisa.com) 使用。
 
 ## 目录结构
 
 ```text
 bbz_travel_ex/
-├── index.html          # 单页面入口（顶部 Tab 切换 + 返回博客按钮）
+├── index.html          # 单页面长滚动入口（共用图例 + 地图锚点导航）
 ├── style.css           # 页面样式
-├── app.js              # 多地图加载与只读渲染逻辑
+├── app.js              # 多地图纵向加载与只读渲染逻辑
 ├── maps/
-│   └── china.svg       # 中国 34 省级行政区制霸 SVG（提取自 itorr/china-ex）
+│   ├── china.svg       # 中国 34 省级行政区制霸 SVG
+│   └── japan.svg       # 日本 47 都道府县制霸 SVG
 └── data/
-    └── china.json      # 个人中国足迹数据（0~5）
+    ├── china.json      # 个人中国足迹数据（0~5）
+    └── japan.json      # 个人日本足迹数据（0~5）
 ```
 
-## 等级说明
+## 统一等级说明
 
 | 数值 | 等级 | 说明 | 颜色 |
 | :---: | :---: | :--- | :---: |
@@ -30,17 +32,17 @@ bbz_travel_ex/
 
 访客正常访问时页面为**完全只读**，无法修改。本人更新足迹有两种方式：
 
-1. **直接编辑 JSON**：修改 `data/china.json` 中对应省份的数值（`0`~`5`）和 `updatedAt`，提交推送即可。
-2. **可视化点选导出**：在页面网址末尾加上 `?edit=1`（例如 `https://shinsakamisa.github.io/bbz_travel_ex/?edit=1`），点击地图上各省份选择等级，点击底部 **「复制 JSON」**，粘贴覆盖 `data/china.json` 后 `git push`。
+1. **直接编辑 JSON**：修改 `data/china.json` 或 `data/japan.json` 中对应地区的数值（`0`~`5`）和 `updatedAt`，提交推送即可。
+2. **可视化点选导出**：在页面网址末尾加上 `?edit=1`，点选各地区等级，点击对应地图右上角的 **「复制 JSON」**，粘贴覆盖对应的 `data/*.json` 后 `git push`。
 
-## 未来扩展更多地图（日本 / 全球等）
+## 未来扩展更多地图（如全球制霸）
 
 只需 3 步：
 
-1. 将新地图 SVG 放入 `maps/`（如 `maps/japan.svg`、`maps/world.svg`）。
-2. 在 `data/` 中新建对应的数据文件（如 `data/japan.json`）。
-3. 在 `app.js` 顶部的 `MAPS` 数组中取消注释或新增一项配置并推送。
+1. 将新地图 SVG 放入 `maps/`（如 `maps/world.svg`）。
+2. 在 `data/` 中新建对应的数据文件（如 `data/world.json`）。
+3. 在 `app.js` 顶部的 `MAPS` 数组中新增一项配置并推送，长页面会自动在下方追加新地图卡片。
 
 ## 致谢
 
-- 中国制霸地图 SVG 与配色方案基于开源项目 [itorr/china-ex](https://github.com/itorr/china-ex)（MIT 协议 / 非商业使用）。
+- 中国地图与风格参考 [itorr/china-ex](https://github.com/itorr/china-ex)，日本 47 都道府县横竖不规则块状地图风格参考 [JapanEx 制縣等級](https://zhung.com.tw/japanex/)。
