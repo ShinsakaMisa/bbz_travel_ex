@@ -59,6 +59,19 @@ const pickerEl = document.getElementById('level-picker');
 const pickerTitleEl = document.getElementById('picker-title');
 const btnCopyJson = document.getElementById('btn-copy-json');
 const btnExitEdit = document.getElementById('btn-exit-edit');
+const blogLinkEl = document.getElementById('blog-link');
+
+function isEmbedded() {
+  try {
+    return window.self !== window.top;
+  } catch {
+    return true;
+  }
+}
+
+if (blogLinkEl && !isEmbedded()) {
+  blogLinkEl.hidden = false;
+}
 
 let currentMap = null;
 let currentData = null;

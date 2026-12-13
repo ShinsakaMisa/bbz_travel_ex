@@ -215,6 +215,35 @@ body.is-edit .map-container svg [id] {
   filter: brightness(0.95);
 }
 
+/* 左下角前往作者博客按钮（仅独立访问时显示，iframe 内嵌时自动隐藏） */
+.blog-link {
+  position: fixed;
+  left: 16px;
+  bottom: 12px;
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  background: var(--surface-bg);
+  color: var(--text-color);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  border: 2.5px solid var(--border-color);
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+.blog-link[hidden] {
+  display: none;
+}
+
+.blog-link:hover {
+  background: var(--surface-solid);
+  transform: translateY(-1px);
+}
+
 /* 页脚 */
 .footer {
   display: flex;
@@ -237,9 +266,15 @@ body.is-edit .map-container svg [id] {
   }
 
   .map-tab,
-  .stats-badge {
+  .stats-badge,
+  .blog-link {
     font-size: 12px;
     padding: 5px 10px;
+  }
+
+  .blog-link {
+    left: 10px;
+    bottom: 10px;
   }
 
   .map-container svg {
