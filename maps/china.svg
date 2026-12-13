@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1134 976">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 976">
 <style>
 text {
 	font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
@@ -12,6 +12,8 @@ text {
 #标题,
 #分数 { font-size: 56px; }
 .fs24 { font-size: 24px; }
+.legend-label { font-size: 22px; }
+.legend-desc { font-size: 16px; font-weight: 600; fill: #222; }
 #地区 path,
 #曾母暗沙,
 .边框 {
@@ -127,18 +129,18 @@ text {
 <text x="37" y="937" style="font-size:24px;opacity:0.65;">shinsakamisa.com</text>
 <text id="分数" x="35" y="883">分数: 0</text>
 <g id="等级">
-	<path fill="#FF7E7E" d="M983 450h120v50H983Z"/>
-	<path fill="#FFB57E" d="M983 500h120v50H983Z"/>
-	<path fill="#FFE57E" d="M983 550h120v50H983Z"/>
-	<path fill="#A8FFBE" d="M983 600h120v50H983Z"/>
-	<path fill="#88AEFF" d="M983 650h120v50H983Z"/>
-	<path fill="#FFF" d="M983 700h120v50H983Z"/>
-	<path class="边框" d="M983 448h120v304H983Z"/>
-	<text x="1000" y="484">居住５</text>
-	<text x="1000" y="535">短居４</text>
-	<text x="1000" y="585">游玩３</text>
-	<text x="1000" y="635">出差２</text>
-	<text x="1000" y="685">路过１</text>
-	<text x="998" y="735">没去过</text>
+	<path fill="#FF7E7E" d="M983 445h328v52H983Z"/>
+	<path fill="#FFB57E" d="M983 497h328v52H983Z"/>
+	<path fill="#FFE57E" d="M983 549h328v52H983Z"/>
+	<path fill="#A8FFBE" d="M983 601h328v52H983Z"/>
+	<path fill="#88AEFF" d="M983 653h328v52H983Z"/>
+	<path fill="#FFF" d="M983 705h328v52H983Z"/>
+	<path class="边框" d="M983 443h328v316H983Z"/>
+	<text x="999" y="479" class="legend-label">居住5<tspan class="legend-desc">（长期，半年以上）</tspan></text>
+	<text x="999" y="531" class="legend-label">短居4<tspan class="legend-desc">（数周至半年，或经常性前往）</tspan></text>
+	<text x="999" y="583" class="legend-label">游玩3<tspan class="legend-desc">（以旅游或访问为目的的到访）</tspan></text>
+	<text x="999" y="635" class="legend-label">轻游2<tspan class="legend-desc">（日归旅行，或是出差）</tspan></text>
+	<text x="999" y="687" class="legend-label">路过1<tspan class="legend-desc">（这是中转站）</tspan></text>
+	<text x="999" y="739" class="legend-label">没去过</text>
 </g>
 </svg>
