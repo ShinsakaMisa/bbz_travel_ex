@@ -136,14 +136,16 @@ function updateAllStats() {
       scoreTextEl.textContent = `分数: ${score}`;
     }
 
-    statEl.textContent = `已去过 ${visited} / ${regions.length} · ${score}分`;
+    const pct = regions.length ? ((visited / regions.length) * 100).toFixed(1) : '0.0';
+    statEl.textContent = `已去过 ${visited}/${regions.length}(${pct}%) · ${score}分`;
 
     grandVisited += visited;
     grandTotal += regions.length;
     grandScore += score;
   });
 
-  statsEl.textContent = `总足迹 ${grandVisited} / ${grandTotal} · 总分 ${grandScore}`;
+  const grandPct = grandTotal ? ((grandVisited / grandTotal) * 100).toFixed(1) : '0.0';
+  statsEl.textContent = `总足迹 ${grandVisited}/${grandTotal}(${grandPct}%) · 总分 ${grandScore}`;
 }
 
 function showTooltip(e, name, level) {
