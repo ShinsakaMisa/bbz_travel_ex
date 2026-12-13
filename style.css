@@ -1,5 +1,6 @@
 :root {
   --bg-color: #efb4b4;
+  --topbar-bg: rgba(239, 180, 180, 0.92);
   --text-color: #111;
   --surface-bg: rgba(255, 255, 255, 0.88);
   --surface-solid: #fff;
@@ -43,7 +44,7 @@ body {
   gap: 12px;
   padding: 12px 20px;
   flex-wrap: wrap;
-  background: rgba(239, 180, 180, 0.92);
+  background: var(--topbar-bg);
   backdrop-filter: blur(8px);
   border-bottom: 2px solid rgba(17, 17, 17, 0.12);
 }
@@ -226,11 +227,78 @@ body {
   display: none;
 }
 
+/* 地图缩放控制条 */
+.zoom-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  background: var(--surface-bg);
+  border: 2px solid #111;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.zoom-slider {
+  width: 96px;
+  accent-color: #111;
+  cursor: pointer;
+}
+
+.zoom-value {
+  min-width: 38px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-zoom-locate,
+.btn-zoom-reset {
+  appearance: none;
+  border: 1.5px solid #111;
+  background: #fff;
+  color: #111;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-zoom-locate:hover,
+.btn-zoom-reset:hover {
+  background: #111;
+  color: #fff;
+}
+
 .map-canvas {
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.map-canvas.is-zoomable {
+  overflow: auto;
+  max-height: 76vh;
+  border-radius: 8px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.map-canvas.is-zoomable::-webkit-scrollbar {
+  display: none;
+}
+
+.map-canvas.is-zoomable.is-zoomed {
+  display: block;
+  cursor: grab;
+}
+
+.map-canvas.is-zoomable.is-dragging {
+  cursor: grabbing;
+  user-select: none;
 }
 
 .map-canvas svg {

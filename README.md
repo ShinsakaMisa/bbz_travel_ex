@@ -11,10 +11,12 @@ bbz_travel_ex/
 ├── app.js              # 多地图纵向加载与只读渲染逻辑
 ├── maps/
 │   ├── china.svg       # 中国 34 省级行政区制霸 SVG
-│   └── japan.svg       # 日本 47 都道府县制霸 SVG
+│   ├── japan.svg       # 日本 47 都道府县制霸 SVG
+│   └── world.svg       # 全球 185 个国家/地区制霸 SVG
 └── data/
     ├── china.json      # 个人中国足迹数据（0~5）
-    └── japan.json      # 个人日本足迹数据（0~5）
+    ├── japan.json      # 个人日本足迹数据（0~5）
+    └── world.json      # 个人全球足迹数据（0~5）
 ```
 
 ## 统一等级说明
@@ -45,4 +47,4 @@ bbz_travel_ex/
 
 ## 致谢
 
-- 中国地图与风格参考 [itorr/china-ex](https://github.com/itorr/china-ex)，日本 47 都道府县横竖不规则块状地图风格参考 [JapanEx 制縣等級](https://zhung.com.tw/japanex/)。
+- 中国地图与全球地图基于 [itorr/china-ex](https://github.com/itorr/china-ex) 与 [itorr/world-ex](https://github.com/itorr/world-ex)，日本 47 都道府县横竖不规则块状地图风格参考 [JapanEx 制縣等級](https://zhung.com.tw/japanex/)。

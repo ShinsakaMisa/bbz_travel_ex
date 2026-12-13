@@ -13,6 +13,7 @@ const MAPS = [
     data: 'data/china.json',
     regionGroupSelector: '.regions',
     scoreSelector: '.svg-score',
+    bgRgb: [239, 180, 180], // #EFB4B4
   },
   {
     id: 'japan',
@@ -21,16 +22,18 @@ const MAPS = [
     data: 'data/japan.json',
     regionGroupSelector: '.regions',
     scoreSelector: '.svg-score',
+    bgRgb: [239, 180, 180], // #EFB4B4
   },
-  // 示例：未来扩展全球制霸地图
-  // {
-  //   id: 'world',
-  //   name: '全球制霸',
-  //   svg: 'maps/world.svg',
-  //   data: 'data/world.json',
-  //   regionGroupSelector: '#countrys',
-  //   scoreSelector: '#分数',
-  // },
+  {
+    id: 'world',
+    name: '全球制霸',
+    svg: 'maps/world.svg',
+    data: 'data/world.json',
+    regionGroupSelector: '.regions',
+    scoreSelector: '.svg-score',
+    bgRgb: [186, 228, 255], // #BAE4FF
+    zoomable: true,
+  },
 ];
 
 const LEVELS = [
@@ -144,8 +147,7 @@ function updateAllStats() {
     grandScore += score;
   });
 
-  const grandPct = grandTotal ? ((grandVisited / grandTotal) * 100).toFixed(1) : '0.0';
-  statsEl.textContent = `总足迹 ${grandVisited}/${grandTotal}(${grandPct}%) · 总分 ${grandScore}`;
+  statsEl.textContent = `总足迹 ${grandVisited}/${grandTotal} · 总分 ${grandScore}`;
 }
 
 function showTooltip(e, name, level) {
@@ -188,16 +190,29 @@ async function renderMapSection(config) {
   section.className = 'map-section';
   section.id = `section-${config.id}`;
 
+  const zoomHtml = config.zoomable
+    ? `
+      <div class="zoom-control" aria-label="地图缩放">
+        <span class="zoom-label">缩放</span>
+        <input type="range" class="zoom-slider" min="100" max="350" step="10" value="100">
+        <span class="zoom-value">100%</span>
+        <button type="button" class="btn-zoom-locate" title="将中国居中显示">CN</button>
+        <button type="button" class="btn-zoom-reset" title="重置缩放">重置</button>
+      </div>
+    `
+    : '';
+
   section.innerHTML = `
     <div class="map-section-header">
       <h2 class="map-section-title">${config.name}</h2>
       <div class="map-section-meta">
+        ${zoomHtml}
         <span class="map-section-stat">加载中...</span>
         <span class="map-section-updated"></span>
         <button type="button" class="btn-copy-map" ${isEditMode ? '' : 'hidden'}>复制 JSON</button>
       </div>
     </div>
-    <div class="map-canvas"><p>地图加载中...</p></div>
+    <div class="map-canvas${config.zoomable ? ' is-zoomable' : ''}"><p>地图加载中...</p></div>
   `;
 
   feedEl.appendChild(section);
@@ -248,6 +263,10 @@ async function renderMapSection(config) {
 
     mapStates.set(config.id, { config, svg, data, statEl });
 
+    if (config.zoomable) {
+      setupMapZoom(section, canvasEl, svg);
+    }
+
     copyBtn.addEventListener('click', async () => {
       const today = new Date().toISOString().slice(0, 10);
       const output = {
@@ -269,6 +288,134 @@ async function renderMapSection(config) {
     canvasEl.innerHTML = `<p style="font-weight:700;">加载失败：${err.message}</p>`;
     statEl.textContent = '加载失败';
   }
+}
+
+// 地图缩放滑块 + 放大后拖拽平移
+function setupMapZoom(section, canvasEl, svg) {
+  const slider = section.querySelector('.zoom-slider');
+  const valueEl = section.querySelector('.zoom-value');
+  const locateBtn = section.querySelector('.btn-zoom-locate');
+  const resetBtn = section.querySelector('.btn-zoom-reset');
+  if (!slider || !valueEl || !resetBtn) return;
+
+  let currentScale = 100;
+
+  const applyZoom = (nextScale, focusClientX = null, focusClientY = null) => {
+    const clamped = Math.max(100, Math.min(350, nextScale));
+    const canvasRect = canvasEl.getBoundingClientRect();
+    const prevWidth = svg.getBoundingClientRect().width || canvasEl.clientWidth;
+    const prevHeight = svg.getBoundingClientRect().height || canvasEl.clientHeight;
+
+    const offsetX = focusClientX !== null ? focusClientX - canvasRect.left : canvasEl.clientWidth / 2;
+    const offsetY = focusClientY !== null ? focusClientY - canvasRect.top : canvasEl.clientHeight / 2;
+    const ratioX = prevWidth ? (canvasEl.scrollLeft + offsetX) / prevWidth : 0.5;
+    const ratioY = prevHeight ? (canvasEl.scrollTop + offsetY) / prevHeight : 0.5;
+
+    currentScale = clamped;
+    slider.value = String(clamped);
+    valueEl.textContent = `${clamped}%`;
+
+    if (clamped <= 100) {
+      svg.style.width = '100%';
+      svg.style.maxHeight = '';
+      canvasEl.classList.remove('is-zoomed');
+      canvasEl.scrollLeft = 0;
+      canvasEl.scrollTop = 0;
+    } else {
+      svg.style.width = `${clamped}%`;
+      svg.style.maxHeight = 'none';
+      canvasEl.classList.add('is-zoomed');
+      const newWidth = svg.getBoundingClientRect().width;
+      const newHeight = svg.getBoundingClientRect().height;
+      canvasEl.scrollLeft = Math.max(0, newWidth * ratioX - offsetX);
+      canvasEl.scrollTop = Math.max(0, newHeight * ratioY - offsetY);
+    }
+  };
+
+  slider.addEventListener('input', () => applyZoom(Number(slider.value)));
+  resetBtn.addEventListener('click', () => applyZoom(100));
+
+  // 鼠标滚轮直接用于以指针为中心缩放，不触发滑动
+  canvasEl.addEventListener(
+    'wheel',
+    (e) => {
+      e.preventDefault();
+      const step = e.deltaY < 0 ? 20 : -20;
+      applyZoom(currentScale + step, e.clientX, e.clientY);
+    },
+    { passive: false }
+  );
+
+  if (locateBtn) {
+    locateBtn.addEventListener('click', () => {
+      const targetEl = svg.querySelector('#中国');
+      if (!targetEl) return;
+
+      // 若当前未放大，先自动放大到 200% 再居中，确保能明显看到居中效果
+      if (currentScale <= 100) {
+        applyZoom(200);
+      }
+
+      const svgRect = svg.getBoundingClientRect();
+      const targetRect = targetEl.getBoundingClientRect();
+      const targetCenterX = targetRect.left - svgRect.left + targetRect.width / 2;
+      const targetCenterY = targetRect.top - svgRect.top + targetRect.height / 2;
+
+      canvasEl.scrollTo({
+        left: Math.max(0, targetCenterX - canvasEl.clientWidth / 2),
+        top: Math.max(0, targetCenterY - canvasEl.clientHeight / 2),
+        behavior: 'smooth',
+      });
+    });
+  }
+
+  // 放大后支持鼠标按住拖拽平移
+  let isPointerDown = false;
+  let hasDragged = false;
+  let startX = 0;
+  let startY = 0;
+  let startScrollLeft = 0;
+  let startScrollTop = 0;
+
+  canvasEl.addEventListener('mousedown', (e) => {
+    if (currentScale <= 100 || e.button !== 0) return;
+    isPointerDown = true;
+    hasDragged = false;
+    startX = e.clientX;
+    startY = e.clientY;
+    startScrollLeft = canvasEl.scrollLeft;
+    startScrollTop = canvasEl.scrollTop;
+    canvasEl.classList.add('is-dragging');
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!isPointerDown) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+      hasDragged = true;
+    }
+    canvasEl.scrollLeft = startScrollLeft - dx;
+    canvasEl.scrollTop = startScrollTop - dy;
+  });
+
+  window.addEventListener('mouseup', () => {
+    if (!isPointerDown) return;
+    isPointerDown = false;
+    canvasEl.classList.remove('is-dragging');
+  });
+
+  // 防止拖拽松手时误触编辑弹窗
+  canvasEl.addEventListener(
+    'click',
+    (e) => {
+      if (hasDragged) {
+        e.stopPropagation();
+        hasDragged = false;
+      }
+    },
+    true
+  );
 }
 
 // 滚动时自动高亮顶部导航按钮
@@ -318,6 +465,67 @@ btnExitEdit.addEventListener('click', () => {
   window.location.href = nextUrl.toString();
 });
 
+// 随滚动在相邻地图主题背景色之间平滑渐变（如日本红 -> 全球蓝）
+function setupScrollBackground() {
+  const sections = MAPS.map((m) => ({
+    el: document.getElementById(`section-${m.id}`),
+    rgb: m.bgRgb || [239, 180, 180],
+  })).filter((item) => item.el);
+
+  if (!sections.length) return;
+
+  let ticking = false;
+
+  const updateBg = () => {
+    ticking = false;
+    const viewCenter = window.scrollY + window.innerHeight * 0.5;
+    const anchors = sections.map((s) => {
+      const rect = s.el.getBoundingClientRect();
+      return {
+        center: window.scrollY + rect.top + rect.height * 0.5,
+        rgb: s.rgb,
+      };
+    });
+
+    let rgb = anchors[0].rgb;
+
+    if (viewCenter <= anchors[0].center) {
+      rgb = anchors[0].rgb;
+    } else if (viewCenter >= anchors[anchors.length - 1].center) {
+      rgb = anchors[anchors.length - 1].rgb;
+    } else {
+      for (let i = 0; i < anchors.length - 1; i++) {
+        const a = anchors[i];
+        const b = anchors[i + 1];
+        if (viewCenter >= a.center && viewCenter <= b.center) {
+          const span = b.center - a.center || 1;
+          const t = Math.max(0, Math.min(1, (viewCenter - a.center) / span));
+          rgb = [
+            Math.round(a.rgb[0] + (b.rgb[0] - a.rgb[0]) * t),
+            Math.round(a.rgb[1] + (b.rgb[1] - a.rgb[1]) * t),
+            Math.round(a.rgb[2] + (b.rgb[2] - a.rgb[2]) * t),
+          ];
+          break;
+        }
+      }
+    }
+
+    document.documentElement.style.setProperty('--bg-color', `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`);
+    document.documentElement.style.setProperty('--topbar-bg', `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0.92)`);
+  };
+
+  const onScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(updateBg);
+    }
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  updateBg();
+}
+
 // 初始化
 async function init() {
   renderSharedLegend();
@@ -325,6 +533,7 @@ async function init() {
   await Promise.all(MAPS.map((m) => renderMapSection(m)));
   updateAllStats();
   setupScrollSpy();
+  setupScrollBackground();
 }
 
 init();

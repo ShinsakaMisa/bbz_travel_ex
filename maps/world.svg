@@ -1,0 +1,547 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg class="svg-world" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1210">
+<style>
+.svg-world text {
+	font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+	font-weight: 700;
+	fill: #111;
+	user-select: none;
+	pointer-events: none;
+}
+.svg-world .st1 {
+	fill-rule: evenodd;
+	clip-rule: evenodd;
+	fill: #FFFFFF;
+	stroke: #000000;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.svg-world .st2 {
+	fill-rule: evenodd;
+	clip-rule: evenodd;
+	fill: #FFFFFF;
+	stroke: #000000;
+	stroke-width: 1.2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.svg-world .st3 {
+	fill-rule: evenodd;
+	clip-rule: evenodd;
+	fill: #FFFFFF;
+	stroke: #000000;
+	stroke-width: 0.75;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.svg-world .st5 { font-size: 12px; }
+.svg-world .st6 { font-size: 10px; }
+.svg-world .st7 { font-size: 8px; }
+.svg-world .st8 { font-size: 14px; }
+.svg-world .st15 { font-size: 18px; }
+.svg-world .st16 { font-size: 30px; }
+.svg-world .st17 { font-size: 60px; }
+.svg-world .regions > * {
+	pointer-events: auto;
+	transition: filter 0.15s ease;
+}
+.svg-world .regions > *:hover {
+	filter: brightness(0.94);
+}
+.svg-world .regions > *[level="5"] { fill: #FF7E7E; }
+.svg-world .regions > *[level="4"] { fill: #FFB57E; }
+.svg-world .regions > *[level="3"] { fill: #FFE57E; }
+.svg-world .regions > *[level="2"] { fill: #A8FFBE; }
+.svg-world .regions > *[level="1"] { fill: #88AEFF; }
+</style>
+<g class="regions">
+	<polygon id="俄罗斯" class="st1" points="516,41 1335,41 1335,204 1280,204 1280,260 1224,260 1224,181 1169,181 1167,315 
+		1146,315 1146,381 1117,381 1117,315 601,315 601,384 518,385 	"/>
+	<polygon id="希腊" class="st1" points="402,388 478,388 478,396 439,396 439,424 402,424 	"/>
+	<rect id="蒙古" x="906" y="315" class="st1" width="114" height="53"/>
+	<rect id="保加利亚" x="432" y="354" class="st1" width="51" height="34"/>
+	<rect id="土耳其" x="478" y="373" class="st1" width="93" height="55"/>
+	<rect id="贝宁" x="255" y="626" class="st1" width="23" height="67"/>
+	<rect id="多哥" x="238" y="626" class="st1" width="17" height="68"/>
+	<rect id="加纳" x="221" y="627" class="st1" width="17" height="68"/>
+	<rect id="科特迪瓦" x="194" y="626" class="st1" width="27" height="63"/>
+	<rect id="马里" x="182" y="557" class="st1" width="79" height="69"/>
+	<rect id="毛里塔尼亚" x="140" y="557" class="st1" width="58" height="47"/>
+	<rect id="摩洛哥" x="122" y="426" class="st1" width="46" height="57"/>
+	<rect id="塞内加尔" x="137" y="604" class="st1" width="45" height="22"/>
+	<rect id="几内亚" x="142" y="626" class="st1" width="52" height="38"/>
+	<rect id="利比里亚" x="159" y="664" class="st1" width="35" height="34"/>
+	<rect id="塞拉利昂" x="140" y="653" class="st2" width="24" height="24"/>
+	<rect id="几内亚比索" x="126" y="626" class="st1" width="28" height="21"/>
+	<rect id="冈比亚" x="130" y="610" class="st2" width="28" height="11"/>
+	<rect id="斯里兰卡" x="806" y="646" class="st2" width="29" height="46"/>
+	<rect id="菲律宾" x="1050" y="580" class="st1" width="65" height="98"/>
+	<path id="马来西亚" class="st1" d="M1024,664v38h-63v-21h-15v24h-36v-35h36v5h15v-11H1024z"/>
+	<rect id="朝鲜" x="1099" y="381" class="st1" width="42" height="32"/>
+	<rect id="韩国" x="1117" y="413" class="st1" width="24" height="37"/>
+	<path id="日本" class="st1" d="M1208,303h77v42h-57v11h24v113h-53v43h-24v-58h33V303z M1139,512h8v9h-8V512z"/>
+	<rect id="美·夏威夷" x="1364" y="530" class="st1" width="53" height="42"/>
+	<path id="美国" class="st1" d="M1504,278h329v154h-329V278z M1379,82h105v133h-105V82z"/>
+	<rect id="墨西哥" x="1514" y="432" class="st1" width="170" height="108"/>
+	<rect id="多米尼加" x="1813" y="505" class="st2" width="36" height="28"/>
+	<rect id="波多黎各" x="1860" y="525" class="st2" width="55" height="22"/>
+	<polygon id="海地" class="st2" points="1790,505 1813,505 1813,533 1790,533 	"/>
+	<rect id="古巴" x="1703" y="481" class="st1" width="81" height="34"/>
+	<rect id="牙买加" x="1739" y="525" class="st2" width="42" height="18"/>
+	<rect id="危地马拉" x="1531" y="529" class="st1" width="67" height="44"/>
+	<rect id="萨尔瓦多" x="1539" y="565" class="st2" width="20" height="19"/>
+	<rect id="伯利兹" x="1586" y="519" class="st1" width="44" height="34"/>
+	<rect id="洪都拉斯" x="1559" y="565" class="st2" width="47" height="34"/>
+	<rect id="尼加拉瓜" x="1580" y="584" class="st2" width="42" height="29"/>
+	<rect id="哥斯达黎加" x="1599" y="604" class="st2" width="36" height="26"/>
+	<rect id="巴拿马" x="1625" y="619" class="st2" width="50" height="24"/>
+	<rect id="秘鲁" x="1589" y="714" class="st1" width="107" height="152"/>
+	<rect id="厄瓜多尔" x="1632" y="674" class="st1" width="44" height="53"/>
+	<rect id="智利" x="1646" y="866" class="st1" width="45" height="302"/>
+	<rect id="格陵兰岛" x="42" y="41" class="st1" width="127" height="186"/>
+	<rect id="乌拉圭" x="1765" y="968" class="st1" width="42" height="57"/>
+	<polygon id="巴西" class="st1" points="1677,674 1955,674 1955,925 1830.6,925 1830.6,968 1677,968 	"/>
+	<rect id="圭亚那" x="1799" y="625" class="st1" width="34" height="75"/>
+	<path id="印度尼西亚" class="st1" d="M895,675v51h24v52h121v-11h-8v-22h-71v-43h63v7h51v24h35v-17h33v75h-33v-47h-35v23h-30
+		v11h23v14H899v-50h-20v-67H895z"/>
+	<rect id="越南" x="968" y="545" class="st1" width="33" height="111"/>
+	<rect id="老挝" x="917" y="545" class="st1" width="60" height="69"/>
+	<rect id="柬埔寨" x="917" y="614" class="st1" width="60" height="32"/>
+	<rect id="巴基斯坦" x="672" y="400" class="st1" width="134" height="124"/>
+	<polygon id="阿富汗" class="st1" points="671,408 806,408 806,432 732,432 732,473 671,473 	"/>
+	<polygon id="伊朗" class="st1" points="571,403 605,403 605,417 672,417 672,496 571,496 	"/>
+	<rect id="沙特阿拉伯" x="494" y="461" class="st1" width="96" height="122"/>
+	<rect id="阿拉伯联合酋长国" x="590" y="531" class="st1" width="42" height="26"/>
+	<rect id="也门" x="524" y="583" class="st1" width="66" height="33"/>
+	<rect id="爱沙尼亚" x="464" y="192" class="st1" width="58" height="30"/>
+	<rect id="拉脱维亚" x="455" y="222" class="st1" width="67" height="24"/>
+	<rect id="白俄罗斯" x="455" y="246" class="st1" width="79" height="44"/>
+	<rect id="乌克兰" x="447" y="289" class="st1" width="114" height="54"/>
+	<rect id="罗马里亚" x="434" y="320" class="st1" width="55" height="45"/>
+	<rect id="塞尔维亚" x="401" y="337" class="st1" width="33" height="37"/>
+	<rect id="摩尔多瓦" x="472" y="315" class="st2" width="22" height="22"/>
+	<rect id="丹麦" x="365" y="222" class="st1" width="26" height="29"/>
+	<rect id="德国" x="339" y="251" class="st1" width="67" height="75"/>
+	<rect id="荷兰" x="332" y="251" class="st1" width="30" height="28"/>
+	<rect id="英国" x="267" y="204" class="st1" width="49" height="89"/>
+	<rect id="爱尔兰" x="191" y="246" class="st1" width="49" height="40"/>
+	<rect id="英·北爱尔兰" x="229" y="235" class="st2" width="20" height="19"/>
+	<rect id="马恩岛" x="248" y="260" class="st2" width="12" height="11"/>
+	<rect id="法罗群岛" x="280" y="162" class="st2" width="44" height="14"/>
+	<rect id="冰岛" x="205" y="114" class="st1" width="71" height="50"/>
+	<rect id="巴布亚新几内亚" x="1143" y="716" class="st1" width="91" height="75"/>
+	<path id="澳洲" class="st1" d="M1194,838v160h-50v11h19v37h-51v-37h26v-11H989V838H1194z"/>
+	<rect id="新西兰" x="1234" y="976" class="st1" width="51" height="135"/>
+	<rect id="所罗门群岛" x="1272" y="757" class="st1" width="60" height="31"/>
+	<rect id="瓦努阿图" x="1241" y="839" class="st2" width="32" height="33"/>
+	<rect id="斐济" x="1325" y="848" class="st1" width="32" height="43"/>
+	<rect id="马达加斯加岛" x="538" y="826" class="st1" width="44" height="112"/>
+	<rect id="西撒哈拉" x="122" y="483" class="st1" width="46" height="77"/>
+	<rect id="西班牙" x="169" y="348" class="st1" width="79" height="74"/>
+	<rect id="葡萄牙" x="150" y="357" class="st1" width="19" height="55"/>
+	<rect id="阿尔及利亚" x="168" y="435" class="st1" width="157" height="122"/>
+	<polygon id="挪威" class="st1" points="341,41 520,41 520,77 398,77 398,201 341,201 	"/>
+	<rect id="阿曼" x="590" y="557" class="st1" width="58" height="39"/>
+	<polygon id="芬兰" class="st1" points="473,67 551,67 551,192 484,192 483,117 473,117 	"/>
+	<rect id="埃及" x="413" y="449" class="st1" width="67" height="92"/>
+	<rect id="利比亚" x="324" y="449" class="st1" width="89" height="92"/>
+	<rect id="突尼斯" x="318" y="426" class="st1" width="34" height="51"/>
+	<rect id="南苏丹" x="404" y="628" class="st1" width="66" height="65"/>
+	<rect id="苏丹" x="404" y="541" class="st1" width="66" height="87"/>
+	<rect id="埃塞俄比亚" x="463" y="612" class="st1" width="36" height="75"/>
+	<rect id="索马里" x="499" y="646" class="st1" width="56" height="74"/>
+	<rect id="吉布提" x="488" y="635" class="st1" width="44" height="20"/>
+	<rect id="肯尼亚" x="455" y="687" class="st1" width="44" height="53"/>
+	<rect id="乌干达" x="423" y="693" class="st1" width="32" height="47"/>
+	<rect id="刚果民主共和国" x="326" y="693" class="st1" width="97" height="111"/>
+	<rect id="中非共和国" x="346" y="649" class="st1" width="58" height="44"/>
+	<rect id="查得" x="327" y="541" class="st1" width="77" height="109"/>
+	<rect id="尼日尔" x="261" y="541" class="st1" width="76" height="85"/>
+	<rect id="尼日利亚" x="278" y="626" class="st1" width="49" height="80"/>
+	<rect id="刚果" x="313" y="693" class="st1" width="56" height="78"/>
+	<rect id="加蓬" x="313" y="720" class="st1" width="33" height="40"/>
+	<rect id="赤道几内亚" x="313" y="720" class="st2" width="16" height="16"/>
+	<rect id="喀麦隆" x="311" y="643" class="st1" width="35" height="77"/>
+	<rect id="安哥拉" x="317" y="779" class="st1" width="76" height="79"/>
+	<rect id="坦桑尼亚" x="423" y="740" class="st1" width="65" height="93"/>
+	<rect id="莫桑比亚" x="450" y="833" class="st1" width="38" height="98"/>
+	<rect id="津巴布韦" x="418" y="858" class="st1" width="32" height="60"/>
+	<rect id="博茨瓦纳" x="376" y="858" class="st1" width="42" height="60"/>
+	<rect id="南非" x="365" y="918" class="st1" width="98" height="89"/>
+	<rect id="匈牙利" x="398" y="316" class="st1" width="49" height="21"/>
+	<rect id="加拿大" x="1484" y="82" class="st1" width="390" height="197"/>
+	<rect id="南极" x="565" y="1008" class="st1" width="343" height="160"/>
+	<rect id="阿根廷" x="1671" y="838" class="st1" width="94" height="296"/>
+	<rect id="玻利维亚" x="1688" y="790" class="st1" width="81" height="78"/>
+	<rect id="巴拉圭" x="1744" y="838" class="st1" width="51" height="83"/>
+	<rect id="哥伦比亚" x="1671" y="604" class="st1" width="55" height="139"/>
+	<rect id="委内瑞拉" x="1726" y="604" class="st1" width="73" height="83"/>
+	<rect id="苏里南" x="1833" y="636" class="st1" width="32" height="53"/>
+	<rect id="北马其顿" x="408" y="374" class="st1" width="24" height="19"/>
+	<rect id="法属圭亚那" x="1865" y="649" class="st1" width="29" height="28"/>
+	<polygon id="瑞典" class="st1" points="473,67 473,117 445,117 445,224 398,224 398,67 	"/>
+	<rect id="法国" x="237" y="302" class="st1" width="102" height="67"/>
+	<rect id="比利时" x="328" y="279" class="st1" width="40" height="25"/>
+	<rect id="卢森堡" x="333" y="300" class="st2" width="26" height="11"/>
+	<rect id="意大利" x="335" y="343" class="st1" width="40" height="73"/>
+	<rect id="瑞士" x="325" y="322" class="st1" width="36" height="21"/>
+	<rect id="阿尔巴尼亚" x="396" y="374" class="st1" width="12" height="27"/>
+	<rect id="黑山" x="391" y="365" class="st2" width="11" height="11"/>
+	<polygon id="塞舌尔" class="st3" points="605,760 615,760 615,769 605,769 	"/>
+	<rect id="新加坡" x="915" y="708" class="st2" width="28" height="13"/>
+	<rect id="缅甸" x="888" y="491" class="st1" width="29" height="119"/>
+	<polygon id="泰国" class="st1" points="914,558 914,670 939,670 939,653.9 933,653.9 933,619.8 952,619.8 952,592.7 933,592.7 
+		933,558 	"/>
+	<polygon id="印度" class="st1" points="746,442 908,442 908,533 838,533 838,631 746,631 	"/>
+	<rect id="孟加拉国" x="846" y="506" class="st1" width="48" height="35"/>
+	<path id="中国" class="st1" d="M1098,518v27h-13v-27H1098z M1141,267v114h-85v35h21v129H917v-53h-48l-30-8h-33V315h100v53h114
+		V267H1141z M1019,554h21v22h-21V554z"/>
+	<polygon id="尼泊尔" class="st1" points="823,478 823,499 872,499 872,478 	"/>
+	<rect id="不丹" x="877" y="485" class="st2" width="24" height="14"/>
+	<polygon id="哈萨克" class="st1" points="605,267 829,267 829,365 698,365 698,325 671,325 671,377 631,377 631,325 605,325 	
+		"/>
+	<polygon id="乌兹别克斯坦" class="st1" points="649,348 671,348 671,354 698,354 698,348 746,348 746,408 649,408 	"/>
+	<rect id="吉尔吉斯斯坦" x="746" y="365" class="st1" width="69" height="35"/>
+	<rect id="土库曼" x="631" y="377" class="st1" width="70" height="40"/>
+	<rect id="塔吉克斯坦" x="722" y="396" class="st1" width="84" height="28"/>
+	<rect id="阿塞拜疆" x="571" y="384" class="st1" width="38" height="19"/>
+	<rect id="格鲁吉亚" x="545" y="364" class="st1" width="40" height="20"/>
+	<rect id="亚美尼亚" x="551" y="378" class="st2" width="20" height="19"/>
+	<polygon id="伊拉克" class="st1" points="535,424 594,424 594,496 563,496 563,500 535,500 	"/>
+	<rect id="奥地利" x="367" y="311" class="st1" width="34" height="22"/>
+	<rect id="列支敦士登" x="358" y="325" class="st2" width="10" height="11"/>
+	<rect id="克罗地亚" x="391" y="337" class="st2" width="19" height="28"/>
+	<rect id="波赫" x="394" y="354" class="st2" width="20" height="11"/>
+	<rect id="科威特" x="562" y="488" class="st2" width="28" height="13"/>
+	<rect id="叙利亚" x="495" y="411" class="st1" width="64" height="41"/>
+	<rect id="约旦" x="494" y="452" class="st1" width="41" height="17"/>
+	<rect id="黎巴嫩" x="480" y="435" class="st1" width="28" height="13"/>
+	<rect id="以色列" x="480" y="448" class="st1" width="14" height="49"/>
+	<rect id="斯洛文尼亚" x="389" y="332" class="st2" width="14" height="11"/>
+	<rect id="布基纳法索" x="217" y="605" class="st1" width="44" height="31"/>
+	<polygon id="纳米比亚" class="st1" points="330,858 415,858 415,864 385,864 385,876 376,876 376,958 330,958 	"/>
+	<rect id="赞比亚" x="393" y="804" class="st1" width="57" height="54"/>
+	<rect id="马拉维" x="447" y="825" class="st2" width="16" height="15"/>
+	<rect id="斯威士兰" x="455" y="924" class="st2" width="14" height="14"/>
+	<rect id="斯洛伐克" x="401" y="303" class="st1" width="46" height="13"/>
+	<rect id="莱索托" x="438" y="945" class="st2" width="14" height="14"/>
+	<rect id="波兰" x="406" y="251" class="st1" width="49" height="52"/>
+	<rect id="捷克" x="379" y="289" class="st1" width="32" height="22"/>
+	<rect id="卢旺达" x="423" y="740" class="st1" width="34" height="14"/>
+	<rect id="布隆迪" x="423" y="754" class="st1" width="34" height="14"/>
+	<rect id="立陶宛" x="438" y="243" class="st1" width="42" height="19"/>
+	<polygon id="马耳他" class="st2" points="361,426 391,426 391,437 361,437 	"/>
+	<polygon id="塞浦路斯" class="st2" points="439,430 475,430 475,441 439,441 	"/>
+	<polygon id="卡塔尔" class="st2" points="590,517 618,517 618,528 590,528 	"/>
+	<polygon id="巴哈马" class="st2" points="1739,458 1767,458 1767,469 1739,469 	"/>
+	<polygon id="毛里求斯" class="st2" points="612,888 624,888 624,899 612,899 	"/>
+	<polygon id="摩纳哥" class="st2" points="319,358 331,358 331,369 319,369 	"/>
+	<polygon id="马尔代夫" class="st2" points="749,713 785,713 785,724 749,724 	"/>
+	<polygon id="塞班岛" class="st2" points="1213,619 1225,619 1225,630 1213,630 	"/>
+	<polygon id="东帝汶" class="st2" points="983,804 995,804 995,815 983,815 	"/>
+	<polygon id="梵蒂冈" class="st2" points="339,374 351,374 351,385 339,385 	"/>
+	<polygon id="圣马力诺" class="st2" points="357,352 369,352 369,363 357,363 	"/>
+	<polygon id="巴林" class="st2" points="590,503 602,503 602,514 590,514 	"/>
+	<polygon id="安道尔" class="st2" points="233,359 245,359 245,370 233,370 	"/>
+	<polygon id="文莱" class="st2" points="993,664 1005,664 1005,675 993,675 	"/>
+	<polygon id="巴勒斯坦" class="st3" points="484,453 494,453 494,462 484,462 	"/>
+</g>
+<g>
+	<text x="492" y="649" class="st4 st5">吉布提</text>
+	<text x="1602" y="615" class="st4 st6">哥斯达</text>
+	<text x="1602" y="626" class="st4 st6">黎加</text>
+	<text x="1583" y="597" class="st4 st5">尼加拉</text>
+	<text x="1583" y="609" class="st4 st5">瓜</text>
+	<text x="1565" y="580" class="st4 st5">洪都拉</text>
+	<text x="1565" y="592" class="st4 st5">斯</text>
+	<text x="1541" y="573" class="st4 st7">萨尔</text>
+	<text x="1541" y="581" class="st4 st7">瓦多</text>
+	<text x="1536" y="551" class="st4 st5">危地马拉</text>
+	<text x="1590" y="541" class="st4 st5">伯利兹</text>
+	<text x="1370" y="556" class="st4 st8">夏威夷</text>
+	<text x="1579" y="488" class="st4 st8">墨西哥</text>
+	<text x="1656" y="181" class="st4 st8">加拿大</text>
+	<text x="78" y="138" class="st4 st8">格陵兰岛</text>
+	<text x="1651" y="360" class="st4 st8">美国</text>
+	<text x="1729" y="503" class="st4 st8">古巴</text>
+	<text x="1742" y="538" class="st4 st5">牙买加</text>
+	<text x="1796" y="517" class="st4 st5">海</text>
+	<text x="1796" y="529" class="st4 st5">地</text>
+	<text x="1819" y="517" class="st4 st5">多米</text>
+	<text x="1819" y="529" class="st4 st5">尼加</text>
+	<text x="1864" y="540" class="st4 st5">波多黎各</text>
+	<text x="1842" y="653" class="st4 st8">苏</text>
+	<text x="1842" y="667" class="st4 st8">里</text>
+	<text x="1842" y="681" class="st4 st8">南</text>
+	<text x="940" y="577" class="st4 st8">老挝</text>
+	<text x="879" y="495" class="st4 st6">不丹</text>
+	<text x="982" y="604" class="st4 st8">越</text>
+	<text x="982" y="618" class="st4 st8">南</text>
+	<text x="894" y="573" class="st4 st8">缅</text>
+	<text x="894" y="587" class="st4 st8">甸</text>
+	<text x="920" y="613" class="st4 st8">泰国</text>
+	<text x="937" y="637" class="st4 st5">柬埔寨</text>
+	<text x="1160" y="753" class="st4 st8">巴布亚</text>
+	<text x="1160" y="767" class="st4 st8">新几内亚</text>
+	<text x="982" y="732" class="st4 st8">印度尼西亚</text>
+	<text x="964" y="692" class="st4 st8">马来西亚</text>
+	<text x="468" y="278" class="st4 st8">白俄罗斯</text>
+	<text x="505" y="321" class="st4 st8">乌克兰</text>
+	<text x="438" y="356" class="st4 st5">罗马尼亚</text>
+	<text x="436" y="380" class="st4 st6">保加利亚</text>
+	<text x="393" y="373" class="st4 st7">黑</text>
+	<text x="412" y="382" class="st4 st7">北马</text>
+	<text x="412" y="390" class="st4 st7">其顿</text>
+	<text x="473" y="324" class="st4 st6">摩尔</text>
+	<text x="473" y="334" class="st4 st6">多瓦</text>
+	<text x="553" y="386" class="st4 st7">亚美</text>
+	<text x="553" y="394" class="st4 st7">尼亚</text>
+	<text x="549" y="374" class="st4 st7">格鲁吉亚</text>
+	<text x="574" y="396" class="st4 st7">阿塞拜疆</text>
+	<text x="542" y="475" class="st4 st8">伊拉克</text>
+	<text x="494" y="398" class="st4 st8">土耳其</text>
+	<text x="482" y="444" class="st4 st7">黎巴嫩</text>
+	<text x="482" y="473" class="st4 st6">以</text>
+	<text x="482" y="483" class="st4 st6">色</text>
+	<text x="482" y="493" class="st4 st6">列</text>
+	<text x="503" y="464" class="st4 st5">约旦</text>
+	<text x="564" y="497" class="st4 st7">科威特</text>
+	<text x="509" y="531" class="st4 st8">沙特阿拉伯</text>
+	<text x="544" y="604" class="st4 st8">也门</text>
+	<text x="396" y="971" class="st4 st8">南非</text>
+	<text x="604" y="582" class="st4 st8">阿曼</text>
+	<text x="593" y="548" class="st4 st5">阿联酋</text>
+	<text x="432" y="499" class="st4 st8">埃及</text>
+	<text x="347" y="499" class="st4 st8">利比亚</text>
+	<text x="328" y="442" class="st4 st8">突</text>
+	<text x="328" y="456" class="st4 st8">尼</text>
+	<text x="328" y="470" class="st4 st8">斯</text>
+	<text x="429" y="585" class="st4 st8">苏</text>
+	<text x="429" y="599" class="st4 st8">丹</text>
+	<text x="427" y="652" class="st4 st8">南</text>
+	<text x="427" y="666" class="st4 st8">苏</text>
+	<text x="427" y="680" class="st4 st8">丹</text>
+	<text x="363" y="597" class="st4 st8">查</text>
+	<text x="363" y="611" class="st4 st8">得</text>
+	<text x="137" y="505" class="st4 st8">西</text>
+	<text x="137" y="519" class="st4 st8">撒</text>
+	<text x="137" y="533" class="st4 st8">哈</text>
+	<text x="137" y="547" class="st4 st8">拉</text>
+	<text x="136" y="447" class="st4 st8">摩</text>
+	<text x="136" y="461" class="st4 st8">洛</text>
+	<text x="136" y="475" class="st4 st8">哥</text>
+	<text x="399" y="729" class="st4 st8">民</text>
+	<text x="399" y="743" class="st4 st8">主</text>
+	<text x="399" y="757" class="st4 st8">共</text>
+	<text x="399" y="771" class="st4 st8">和</text>
+	<text x="399" y="785" class="st4 st8">国</text>
+	<text x="380" y="729" class="st4 st8">刚</text>
+	<text x="380" y="743" class="st4 st8">果</text>
+	<text x="350" y="736" class="st4 st8">刚</text>
+	<text x="350" y="751" class="st4 st8">果</text>
+	<text x="288" y="651" class="st4 st8">尼</text>
+	<text x="288" y="665" class="st4 st8">日</text>
+	<text x="288" y="679" class="st4 st8">利</text>
+	<text x="288" y="693" class="st4 st8">亚</text>
+	<text x="321" y="671" class="st4 st8">喀</text>
+	<text x="321" y="685" class="st4 st8">麦</text>
+	<text x="321" y="699" class="st4 st8">隆</text>
+	<text x="432" y="707" class="st4 st8">乌</text>
+	<text x="432" y="721" class="st4 st8">干</text>
+	<text x="432" y="735" class="st4 st8">达</text>
+	<text x="465" y="773" class="st4 st8">坦</text>
+	<text x="465" y="787" class="st4 st8">桑</text>
+	<text x="465" y="801" class="st4 st8">尼</text>
+	<text x="465" y="815" class="st4 st8">亚</text>
+	<text x="462" y="865" class="st4 st8">莫</text>
+	<text x="462" y="879" class="st4 st8">桑</text>
+	<text x="462" y="893" class="st4 st8">比</text>
+	<text x="462" y="907" class="st4 st8">克</text>
+	<text x="427" y="873" class="st4 st8">津</text>
+	<text x="427" y="886" class="st4 st8">巴</text>
+	<text x="427" y="899" class="st4 st8">布</text>
+	<text x="427" y="912" class="st4 st8">韦</text>
+	<text x="346" y="893" class="st4 st8">纳</text>
+	<text x="346" y="907" class="st4 st8">米</text>
+	<text x="346" y="921" class="st4 st8">比</text>
+	<text x="346" y="935" class="st4 st8">亚</text>
+	<text x="383" y="893" class="st4 st8">博茨</text>
+	<text x="383" y="907" class="st4 st8">瓦纳</text>
+	<text x="469" y="704" class="st4 st8">肯</text>
+	<text x="469" y="718" class="st4 st8">尼</text>
+	<text x="469" y="732" class="st4 st8">亚</text>
+	<text x="260" y="659" class="st4 st8">贝</text>
+	<text x="260" y="673" class="st4 st8">宁</text>
+	<text x="223" y="660" class="st4 st8">加</text>
+	<text x="223" y="674" class="st4 st8">纳</text>
+	<text x="240" y="660" class="st4 st8">多</text>
+	<text x="240" y="674" class="st4 st8">哥</text>
+	<text x="200" y="642" class="st4 st8">科</text>
+	<text x="200" y="656" class="st4 st8">特</text>
+	<text x="200" y="670" class="st4 st8">迪</text>
+	<text x="200" y="684" class="st4 st8">瓦</text>
+	<text x="279" y="591" class="st4 st8">尼日尔</text>
+	<text x="334" y="824" class="st4 st8">安哥拉</text>
+	<text x="400" y="836" class="st4 st8">赞比亚</text>
+	<text x="449" y="836" class="st4 st5">马</text>
+	<text x="456" y="935" class="st4 st5">斯</text>
+	<text x="439" y="956" class="st4 st5">莱</text>
+	<text x="214" y="589" class="st4 st8">马里</text>
+	<text x="142" y="663" class="st4 st6">塞拉</text>
+	<text x="142" y="673" class="st4 st6">利昂</text>
+	<text x="168" y="681" class="st4 st6">利比</text>
+	<text x="168" y="691" class="st4 st6">里亚</text>
+	<text x="160" y="613" class="st4 st6">塞内</text>
+	<text x="160" y="623" class="st4 st6">加尔</text>
+	<text x="132" y="618" class="st4 st7">冈比亚</text>
+	<text x="159" y="646" class="st4 st6">几内亚</text>
+	<text x="128" y="635" class="st4 st7">几内亚</text>
+	<text x="132" y="643" class="st4 st7">比索</text>
+	<text x="147" y="581" class="st4 st8">毛里塔</text>
+	<text x="154" y="595" class="st4 st8">尼亚</text>
+	<text x="361" y="678" class="st4 st8">中非</text>
+	<text x="315" y="752" class="st4 st8">加蓬</text>
+	<text x="425" y="750" class="st4 st6">卢旺达</text>
+	<text x="425" y="764" class="st4 st6">布隆迪</text>
+	<text x="315" y="732" class="st4 st5">赤</text>
+	<text x="224" y="618" class="st4 st6">布基纳</text>
+	<text x="229" y="629" class="st4 st6">法索</text>
+	<text x="519" y="676" class="st4 st8">索</text>
+	<text x="519" y="690" class="st4 st8">马</text>
+	<text x="519" y="704" class="st4 st8">里</text>
+	<text x="470" y="627" class="st4 st8">埃</text>
+	<text x="470" y="641" class="st4 st8">塞</text>
+	<text x="470" y="655" class="st4 st8">俄</text>
+	<text x="470" y="669" class="st4 st8">比</text>
+	<text x="470" y="683" class="st4 st8">亚</text>
+	<text x="618" y="460" class="st4 st8">伊朗</text>
+	<text x="510" y="132" class="st4 st8">芬</text>
+	<text x="510" y="146" class="st4 st8">兰</text>
+	<text x="415" y="145" class="st4 st8">瑞</text>
+	<text x="415" y="159" class="st4 st8">典</text>
+	<text x="355" y="134" class="st4 st8">挪威</text>
+	<text x="226" y="145" class="st4 st8">冰岛</text>
+	<text x="282" y="172" class="st4 st6">法罗群岛</text>
+	<text x="277" y="255" class="st4 st8">英国</text>
+	<text x="271" y="341" class="st4 st8">法国</text>
+	<text x="369" y="278" class="st4 st8">德国</text>
+	<text x="335" y="269" class="st4 st5">荷兰</text>
+	<text x="330" y="294" class="st4 st5">比利时</text>
+	<text x="334" y="308" class="st4 st7">卢森堡</text>
+	<text x="368" y="240" class="st4 st6">丹麦</text>
+	<text x="417" y="284" class="st4 st8">波兰</text>
+	<text x="188" y="390" class="st4 st8">西班牙</text>
+	<text x="153" y="377" class="st4 st8">葡</text>
+	<text x="153" y="391" class="st4 st8">萄</text>
+	<text x="153" y="405" class="st4 st8">牙</text>
+	<text x="356" y="381" class="st4 st8">意</text>
+	<text x="356" y="395" class="st4 st8">大</text>
+	<text x="356" y="409" class="st4 st8">利</text>
+	<text x="511" y="436" class="st4 st8">叙利亚</text>
+	<text x="398" y="387" class="st4 st7">阿</text>
+	<text x="398" y="395" class="st4 st7">尔</text>
+	<text x="415" y="406" class="st4 st5">希</text>
+	<text x="415" y="418" class="st4 st5">腊</text>
+	<text x="396" y="362" class="st4 st7">波赫</text>
+	<text x="369" y="325" class="st4 st6">奥地利</text>
+	<text x="413" y="312" class="st4 st7">斯洛伐克</text>
+	<text x="359" y="333" class="st4 st7">列</text>
+	<text x="250" y="268.0314" class="st4 st7">马</text>
+	<text x="392" y="340" class="st4 st7">斯</text>
+	<text x="392" y="351" class="st4 st7">克罗</text>
+	<text x="419" y="346" class="st4 st7">塞</text>
+	<text x="419" y="354" class="st4 st7">尔</text>
+	<text x="419" y="362" class="st4 st7">维</text>
+	<text x="419" y="370" class="st4 st7">亚</text>
+	<text x="406" y="331" class="st4 st5">匈牙利</text>
+	<text x="385" y="303" class="st4 st6">捷克</text>
+	<text x="209" y="499" class="st4 st8">阿尔及利亚</text>
+	<text x="195" y="273" class="st4 st8">爱尔兰</text>
+	<text x="234" y="248" class="st4 st6">北</text>
+	<text x="468" y="212" class="st4 st5">爱沙尼亚</text>
+	<text x="441" y="256" class="st4 st5">立陶宛</text>
+	<text x="461" y="238" class="st4 st8">拉脱维亚</text>
+	<text x="910" y="182" class="st4 st8">俄罗斯</text>
+	<text x="950" y="346" class="st4 st8">蒙古</text>
+	<text x="963" y="436" class="st4 st8">中国</text>
+	<text x="780" y="568" class="st4 st8">印度</text>
+	<text x="827" y="493" class="st4 st8">尼泊尔</text>
+	<text x="815" y="657" class="st4 st6">斯</text>
+	<text x="815" y="667" class="st4 st6">里</text>
+	<text x="815" y="677" class="st4 st6">兰</text>
+	<text x="815" y="687" class="st4 st6">卡</text>
+	<text x="917" y="717" class="st4 st7">新加坡</text>
+	<text x="849" y="528" class="st4 st8">孟加拉</text>
+	<text x="681" y="502" class="st4 st8">巴基斯坦</text>
+	<text x="681" y="447" class="st4 st8">阿富汗</text>
+	<text x="644" y="402" class="st4 st8">土库曼</text>
+	<text x="743" y="414" class="st4 st8">塔吉克</text>
+	<text x="681" y="369" class="st4 st8">乌兹别克</text>
+	<text x="712" y="314" class="st4 st8">哈萨克</text>
+	<text x="752" y="387" class="st4 st8">吉尔吉斯</text>
+	<text x="1106" y="401" class="st4 st8">朝鲜</text>
+	<text x="1215" y="410" class="st4 st8">日本</text>
+	<text x="1062" y="633" class="st4 st8">菲律宾</text>
+	<text x="1079" y="924" class="st4 st8">澳洲</text>
+	<text x="723" y="1095" class="st4 st8">南极</text>
+	<text x="553" y="858" class="st4 st8">马</text>
+	<text x="553" y="872" class="st4 st8">达</text>
+	<text x="553" y="886" class="st4 st8">加</text>
+	<text x="553" y="900" class="st4 st8">斯</text>
+	<text x="553" y="914" class="st4 st8">加</text>
+	<text x="1252" y="1036" class="st4 st8">新</text>
+	<text x="1252" y="1050" class="st4 st8">西</text>
+	<text x="1252" y="1064" class="st4 st8">兰</text>
+	<text x="1334" y="867" class="st4 st8">斐</text>
+	<text x="1334" y="881" class="st4 st8">济</text>
+	<text x="1243" y="853" class="st4 st8">瓦努</text>
+	<text x="1243" y="867" class="st4 st8">阿图</text>
+	<text x="1282" y="777" class="st4 st8">所罗门</text>
+	<text x="1617" y="793" class="st4 st8">秘鲁</text>
+	<text x="1637" y="699" class="st4 st8">厄瓜</text>
+	<text x="1637" y="713" class="st4 st8">多尔</text>
+	<text x="1627" y="635" class="st4 st8">巴拿马</text>
+	<text x="1691" y="664" class="st4 st8">哥</text>
+	<text x="1691" y="678" class="st4 st8">伦</text>
+	<text x="1691" y="692" class="st4 st8">比</text>
+	<text x="1691" y="706" class="st4 st8">亚</text>
+	<text x="1734" y="653" class="st4 st8">委内瑞拉</text>
+	<text x="1808" y="653" class="st4 st8">圭</text>
+	<text x="1808" y="667" class="st4 st8">亚</text>
+	<text x="1808" y="681" class="st4 st8">那</text>
+	<text x="1873" y="667" class="st4 st8">圭</text>
+	<text x="1824" y="796" class="st4 st8">巴西</text>
+	<text x="1697" y="1006" class="st4 st8">阿根廷</text>
+	<text x="1651" y="1010" class="st4 st8">智</text>
+	<text x="1651" y="1024" class="st4 st8">利</text>
+	<text x="1780" y="987" class="st4 st8">乌</text>
+	<text x="1780" y="1001" class="st4 st8">拉</text>
+	<text x="1780" y="1015" class="st4 st8">圭</text>
+	<text x="1761" y="872" class="st4 st8">巴</text>
+	<text x="1761" y="886" class="st4 st8">拉</text>
+	<text x="1761" y="900" class="st4 st8">圭</text>
+	<text x="1701" y="822" class="st4 st8">玻利维亚</text>
+	<text x="1122" y="429" class="st4 st8">韩</text>
+	<text x="1122" y="443" class="st4 st8">国</text>
+	<text x="331" y="336" class="st4 st6">瑞士</text>
+	<text x="364" y="434" class="st4 st7">马耳他</text>
+	<text x="592" y="525" class="st4 st7">卡塔尔</text>
+	<text x="614" y="896" class="st4 st7">毛</text>
+	<text x="606.4998" y="767.9315" class="st4 st7">塞</text>
+	<text x="321" y="366" class="st4 st7">摩</text>
+	<text x="235" y="367" class="st4 st7">安</text>
+	<text x="359" y="360" class="st4 st7">圣</text>
+	<text x="341" y="382" class="st4 st7">梵</text>
+	<text x="441" y="438" class="st4 st7">塞浦路斯</text>
+	<text x="1741" y="466" class="st4 st7">巴哈马</text>
+	<text x="985" y="812" class="st4 st7">东</text>
+	<text x="995" y="672" class="st4 st7">文</text>
+	<text x="592" y="511" class="st4 st7">巴</text>
+	<text x="751" y="721" class="st4 st7">马尔代夫</text>
+	<text x="1215" y="627" class="st4 st7">塞</text>
+	<text x="485" y="460" class="st4 st7">巴</text>
+</g>
+<text x="31" y="1177" class="st16" style="opacity:0.65;">全球制霸 · shinsakamisa.com</text>
+<text class="svg-score st17" x="31" y="1129">分数: 0</text>
+</svg>
