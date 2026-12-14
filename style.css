@@ -122,10 +122,9 @@ body {
   box-shadow: var(--shadow);
 }
 
-/* 主体两栏布局：左侧长页面地图 + 右侧固定图例 */
+/* 主体两栏布局：左侧长页面地图 + 右侧固定图例（不设 z-index，避免截断子元素 legend-card 浮到弹窗遮罩之上） */
 .page-layout {
   position: relative;
-  z-index: 1;
   flex: 1;
   width: min(1380px, calc(100% - 32px));
   margin: 16px auto 24px;
