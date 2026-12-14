@@ -30,6 +30,26 @@
   <!-- 悬停提示（只读模式） -->
   <div class="tooltip" id="tooltip" hidden></div>
 
+  <!-- 省内制霸子页面弹窗（从点击的省份位置展开） -->
+  <div class="subpage-backdrop" id="subpage-backdrop" hidden>
+    <div class="subpage-stage">
+      <div class="subpage-modal" id="subpage-modal" role="dialog" aria-modal="true" aria-labelledby="subpage-title">
+        <div class="subpage-header">
+          <h2 class="subpage-title" id="subpage-title"></h2>
+          <div class="subpage-header-right">
+            <span class="subpage-stat" id="subpage-stat"></span>
+            <span class="subpage-updated" id="subpage-updated"></span>
+            <button type="button" class="btn-copy-map" id="subpage-copy-json" hidden>复制 JSON</button>
+            <button type="button" class="subpage-close" id="subpage-close" aria-label="关闭">✕ 关闭</button>
+          </div>
+        </div>
+        <div class="subpage-body" id="subpage-body"></div>
+      </div>
+      <!-- 宽屏下为右侧滑入的等级说明栏预留并列空间 -->
+      <div class="subpage-legend-slot" aria-hidden="true"></div>
+    </div>
+  </div>
+
   <!-- 编辑模式提示条（仅在 URL 带 ?edit=1 时显示） -->
   <div class="edit-bar" id="edit-bar" hidden>
     <span>编辑模式：点击任意地图区域修改等级，然后点击该地图右上角「复制 JSON」</span>
@@ -45,6 +65,7 @@
     <button type="button" data-level="2">轻游 (2)</button>
     <button type="button" data-level="1">路过 (1)</button>
     <button type="button" data-level="0">没去过 (0)</button>
+    <button type="button" class="picker-subpage-btn" id="btn-open-subpage" hidden>编辑子地图 →</button>
   </div>
 
   <a class="blog-link" id="blog-link" href="https://shinsakamisa.com" title="前往作者博客" hidden>

@@ -312,10 +312,151 @@ body.is-edit .map-canvas svg .regions > * {
   cursor: pointer;
 }
 
+.map-canvas svg .regions > *[data-has-subpage="true"] {
+  cursor: pointer;
+}
+
+/* 省内制霸子页面弹窗（从点击的省份位置弹出） */
+.subpage-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(17, 17, 17, 0);
+  transition: background-color 0.32s ease;
+}
+
+.subpage-backdrop[hidden] {
+  display: none;
+}
+
+.subpage-backdrop.is-open {
+  background: rgba(17, 17, 17, 0.42);
+  backdrop-filter: blur(3px);
+}
+
+.subpage-stage {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 18px;
+  max-width: calc(100vw - 40px);
+}
+
+.subpage-modal {
+  width: min(1040px, calc(100vw - 328px));
+  height: min(760px, 88vh);
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-color);
+  border: 3px solid #111;
+  border-radius: 16px;
+  box-shadow: 6px 8px 0 rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+  will-change: transform, opacity;
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.26s ease;
+}
+
+.subpage-legend-slot {
+  flex: 0 0 264px;
+  width: 264px;
+  pointer-events: none;
+}
+
+.legend-card.is-floating {
+  will-change: transform;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 960px) {
+  .subpage-modal {
+    width: 94vw;
+    height: 86vh;
+  }
+
+  .subpage-legend-slot {
+    display: none;
+  }
+}
+
+.subpage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 2px solid rgba(17, 17, 17, 0.14);
+}
+
+.subpage-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.subpage-close {
+  appearance: none;
+  border: 2.5px solid #111;
+  background: var(--surface-bg);
+  color: #111;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.subpage-close:hover {
+  background: #111;
+  color: #fff;
+}
+
+.subpage-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.subpage-updated {
+  opacity: 0.72;
+  font-weight: 600;
+}
+
+.subpage-body {
+  flex: 1;
+  min-height: 0;
+  padding: 12px 20px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.subpage-body svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+}
+
+body.is-edit .subpage-body svg .regions > * {
+  cursor: pointer;
+}
+
 /* 悬停提示框 */
 .tooltip {
   position: fixed;
-  z-index: 20;
+  z-index: 70;
   pointer-events: none;
   padding: 6px 12px;
   background: rgba(17, 17, 17, 0.92);
@@ -367,7 +508,7 @@ body.is-edit .map-canvas svg .regions > * {
 /* 编辑模式等级弹窗 */
 .level-picker {
   position: fixed;
-  z-index: 40;
+  z-index: 80;
   width: 136px;
   background: #fff;
   border: 3px solid #111;
@@ -410,6 +551,17 @@ body.is-edit .map-canvas svg .regions > * {
 
 .level-picker button:hover {
   filter: brightness(0.95);
+}
+
+.level-picker .picker-subpage-btn {
+  border-top: 2px solid #111;
+  background: #111;
+  color: #fff;
+  font-size: 12.5px;
+}
+
+.level-picker .picker-subpage-btn[hidden] {
+  display: none;
 }
 
 /* 左下角前往作者博客按钮（仅独立访问时显示，iframe 内嵌时自动隐藏） */

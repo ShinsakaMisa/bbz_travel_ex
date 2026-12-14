@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg class="svg-yunnan" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 860">
+<style>
+.svg-yunnan text {
+	font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+	font-weight: 700;
+	fill: #111;
+	font-size: 26px;
+	user-select: none;
+	pointer-events: none;
+}
+.svg-yunnan .svg-title,
+.svg-yunnan .svg-score { font-size: 50px; }
+.svg-yunnan .fs22 { font-size: 22px; }
+.svg-yunnan .regions path {
+	fill-rule: evenodd;
+	clip-rule: evenodd;
+	fill: #FFF;
+	stroke: #000;
+	stroke-width: 4;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	pointer-events: auto;
+	transition: filter 0.15s ease;
+}
+.svg-yunnan .regions path:hover {
+	filter: brightness(0.95);
+}
+.svg-yunnan .regions path[level="5"] { fill: #FF7E7E; }
+.svg-yunnan .regions path[level="4"] { fill: #FFB57E; }
+.svg-yunnan .regions path[level="3"] { fill: #FFE57E; }
+.svg-yunnan .regions path[level="2"] { fill: #A8FFBE; }
+.svg-yunnan .regions path[level="1"] { fill: #88AEFF; }
+</style>
+<text x="640" y="756" class="svg-title">云南制霸</text>
+<text class="svg-score" x="640" y="818">分数: 0</text>
+<text x="42" y="820" class="fs22" style="opacity:0.65;">shinsakamisa.com</text>
+<g class="regions">
+	<path id="迪庆" d="M120,44 h160 v130 h-90 v-30 h-70 V44 Z"/>
+	<path id="怒江" d="M72,144 h118 v220 h-118 V144 Z"/>
+	<path id="丽江" d="M190,174 h220 v108 h-220 V174 Z"/>
+	<path id="昭通" d="M660,48 h166 v178 h-166 V48 Z"/>
+	<path id="大理" d="M190,282 h186 v154 h-186 V282 Z"/>
+	<path id="楚雄" d="M376,282 h150 v170 h-150 V282 Z"/>
+	<path id="昆明" d="M526,226 h150 v226 h-150 V226 Z"/>
+	<path id="曲靖" d="M676,226 h178 v236 h-178 V226 Z"/>
+	<path id="保山" d="M92,364 h98 v146 h-68 v-50 h-30 V364 Z"/>
+	<path id="德宏" d="M34,460 h88 v102 h-88 V460 Z"/>
+	<path id="临沧" d="M122,510 h68 v-74 h88 v186 h-156 V510 Z"/>
+	<path id="玉溪" d="M468,452 h152 v124 h-152 V452 Z"/>
+	<path id="普洱" d="M278,436 h98 v16 h92 v124 h84 v116 h-274 V436 Z"/>
+	<path id="西双版纳" d="M308,692 h204 v116 h-162 v-34 h-42 V692 Z"/>
+	<path id="红河" d="M620,452 h56 v10 h72 v214 h-196 v-100 h68 V452 Z"/>
+	<path id="文山" d="M748,462 h188 v176 h-98 v38 h-90 V462 Z"/>
+</g>
+<g id="云南地名" text-anchor="middle">
+	<text x="208" y="114">迪庆</text>
+	<text x="131" y="264">怒江</text>
+	<text x="300" y="238">丽江</text>
+	<text x="743" y="146">昭通</text>
+	<text x="283" y="368">大理</text>
+	<text x="451" y="376">楚雄</text>
+	<text x="601" y="348">昆明</text>
+	<text x="765" y="354">曲靖</text>
+	<text x="148" y="428" class="fs22">保山</text>
+	<text x="78" y="520" class="fs22">德宏</text>
+	<text x="212" y="556">临沧</text>
+	<text x="544" y="524">玉溪</text>
+	<text x="400" y="618">普洱</text>
+	<text x="418" y="758" class="fs22">西双版纳</text>
+	<text x="664" y="616">红河</text>
+	<text x="842" y="560">文山</text>
+</g>
+</svg>

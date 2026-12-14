@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg class="svg-tokyo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 740">
+<style>
+.svg-tokyo text {
+	font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+	font-weight: 700;
+	fill: #111;
+	font-size: 22px;
+	user-select: none;
+	pointer-events: none;
+}
+.svg-tokyo .svg-title,
+.svg-tokyo .svg-score { font-size: 46px; }
+.svg-tokyo .fs18 { font-size: 18px; }
+.svg-tokyo .fs20 { font-size: 20px; }
+.svg-tokyo .regions path,
+.svg-tokyo .边框 {
+	fill-rule: evenodd;
+	clip-rule: evenodd;
+	stroke: #000;
+	stroke-width: 4;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.svg-tokyo .regions path {
+	fill: #FFF;
+	pointer-events: auto;
+	transition: filter 0.15s ease;
+}
+.svg-tokyo .regions path:hover {
+	filter: brightness(0.95);
+}
+.svg-tokyo .边框 { fill: none; }
+.svg-tokyo .regions path[level="5"] { fill: #FF7E7E; }
+.svg-tokyo .regions path[level="4"] { fill: #FFB57E; }
+.svg-tokyo .regions path[level="3"] { fill: #FFE57E; }
+.svg-tokyo .regions path[level="2"] { fill: #A8FFBE; }
+.svg-tokyo .regions path[level="1"] { fill: #88AEFF; }
+</style>
+<text x="42" y="96" class="svg-title">东京制霸</text>
+<text class="svg-score" x="42" y="156">分数: 0</text>
+<text x="44" y="688" class="fs20" style="opacity:0.65;">shinsakamisa.com</text>
+<g class="regions">
+	<!-- 多摩地区 -->
+	<path id="西多摩" d="M36,196 h154 v228 h-124 v-64 h-30 V196 Z"/>
+	<path id="北多摩" d="M190,176 h220 v118 h-220 V176 Z"/>
+	<path id="多摩中部" d="M190,294 h220 v114 h-220 V294 Z"/>
+	<path id="南多摩" d="M120,424 h70 v-16 h220 v108 h-96 v56 h-194 V424 Z"/>
+	<!-- 东京 23 区 -->
+	<path id="板桥" d="M520,80 h130 v96 h-130 V80 Z"/>
+	<path id="北" d="M650,80 h94 v96 h-94 V80 Z"/>
+	<path id="足立" d="M744,80 h166 v96 h-166 V80 Z"/>
+	<path id="葛饰" d="M910,120 h120 v116 h-120 V120 Z"/>
+	<path id="练马" d="M410,176 h156 v98 h-156 V176 Z"/>
+	<path id="丰岛" d="M566,176 h114 v80 h-114 V176 Z"/>
+	<path id="文京" d="M680,176 h64 v66 h42 v52 h-106 V176 Z"/>
+	<path id="荒川" d="M744,176 h110 v66 h-110 V176 Z"/>
+	<path id="台东" d="M786,242 h94 v88 h-94 V242 Z"/>
+	<path id="墨田" d="M854,176 h56 v60 h46 v94 h-76 v-88 h-26 V176 Z"/>
+	<path id="江户川" d="M956,236 h112 v210 h-112 V236 Z"/>
+	<path id="杉并" d="M410,274 h116 v120 h-116 V274 Z"/>
+	<path id="中野" d="M526,274 h80 v98 h-80 V274 Z"/>
+	<path id="新宿" d="M566,256 h114 v116 h-74 v-98 h-40 V256 Z"/>
+	<path id="千代田" d="M680,294 h106 v100 h-106 V294 Z"/>
+	<path id="中央" d="M786,330 h82 v106 h-82 V330 Z"/>
+	<path id="江东" d="M868,330 h88 v154 h-100 v-48 h12 V330 Z"/>
+	<path id="世田谷" d="M410,394 h116 v-22 h62 v146 h-178 V394 Z"/>
+	<path id="涩谷" d="M588,372 h92 v88 h-92 V372 Z"/>
+	<path id="港" d="M680,394 h106 v42 h14 v68 h-120 V394 Z"/>
+	<path id="目黑" d="M588,460 h92 v88 h-92 V460 Z"/>
+	<path id="品川" d="M680,504 h112 v78 h-112 V504 Z"/>
+	<path id="大田" d="M546,518 h42 v30 h92 v34 h112 v92 h-148 v-36 h-98 V518 Z"/>
+	<!-- 岛屿部 -->
+	<path id="伊豆・小笠原诸岛" d="M862,592 h196 v58 h-196 V592 Z"/>
+</g>
+<!-- 岛屿部框线 -->
+<path class="边框" d="M836,684 h246 v-124"/>
+<g id="东京地名" text-anchor="middle">
+	<!-- 多摩地区 -->
+	<text x="118" y="314">西多摩</text>
+	<text x="300" y="242">北多摩</text>
+	<text x="300" y="358">多摩中部</text>
+	<text x="260" y="492">南多摩</text>
+	<!-- 东京 23 区 -->
+	<text x="585" y="136">板桥</text>
+	<text x="697" y="136">北</text>
+	<text x="827" y="136">足立</text>
+	<text x="970" y="186">葛饰</text>
+	<text x="488" y="232">练马</text>
+	<text x="623" y="224">丰岛</text>
+	<text x="724" y="256" class="fs20">文京</text>
+	<text x="799" y="216" class="fs20">荒川</text>
+	<text x="833" y="294">台东</text>
+	<text x="916" y="292" class="fs20">墨田</text>
+	<text x="1012" y="348">江户川</text>
+	<text x="468" y="342">杉并</text>
+	<text x="566" y="332" class="fs20">中野</text>
+	<text x="643" y="328" class="fs20">新宿</text>
+	<text x="733" y="352" class="fs20">千代田</text>
+	<text x="827" y="390">中央</text>
+	<text x="912" y="416">江东</text>
+	<text x="498" y="462">世田谷</text>
+	<text x="634" y="424">涩谷</text>
+	<text x="736" y="458">港</text>
+	<text x="634" y="512">目黑</text>
+	<text x="736" y="550">品川</text>
+	<text x="688" y="636">大田</text>
+	<!-- 岛屿部 -->
+	<text x="960" y="628" class="fs18">伊豆・小笠原诸岛</text>
+</g>
+</svg>

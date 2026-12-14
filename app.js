@@ -45,6 +45,38 @@ const LEVELS = [
   { value: 0, title: '没去过', desc: '', color: '#FFFFFF' },
 ];
 
+// 省/地区子页面注册表（后续给其他省份/都道府县加子页面时在此扩展）
+const PROVINCE_SUBPAGES = {
+  china: {
+    浙江: {
+      id: 'zhejiang',
+      title: '浙江制霸',
+      svg: 'maps/zhejiang.svg',
+      data: 'data/zhejiang.json',
+      regionGroupSelector: '.regions',
+      scoreSelector: '.svg-score',
+    },
+    云南: {
+      id: 'yunnan',
+      title: '云南制霸',
+      svg: 'maps/yunnan.svg',
+      data: 'data/yunnan.json',
+      regionGroupSelector: '.regions',
+      scoreSelector: '.svg-score',
+    },
+  },
+  japan: {
+    东京: {
+      id: 'tokyo',
+      title: '东京制霸',
+      svg: 'maps/tokyo.svg',
+      data: 'data/tokyo.json',
+      regionGroupSelector: '.regions',
+      scoreSelector: '.svg-score',
+    },
+  },
+};
+
 const LEVEL_MAP = Object.fromEntries(
   LEVELS.map((item) => [item.value, `${item.title}${item.desc}`])
 );
@@ -62,6 +94,22 @@ const pickerEl = document.getElementById('level-picker');
 const pickerTitleEl = document.getElementById('picker-title');
 const btnExitEdit = document.getElementById('btn-exit-edit');
 const blogLinkEl = document.getElementById('blog-link');
+const subpageBackdropEl = document.getElementById('subpage-backdrop');
+const subpageModalEl = document.getElementById('subpage-modal');
+const subpageTitleEl = document.getElementById('subpage-title');
+const subpageStatEl = document.getElementById('subpage-stat');
+const subpageUpdatedEl = document.getElementById('subpage-updated');
+const subpageCopyBtn = document.getElementById('subpage-copy-json');
+const subpageBodyEl = document.getElementById('subpage-body');
+const subpageCloseEl = document.getElementById('subpage-close');
+const btnOpenSubpage = document.getElementById('btn-open-subpage');
+const legendCardEl = document.querySelector('.legend-card');
+const subpageLegendSlotEl = document.querySelector('.subpage-legend-slot');
+
+let activeSubpageOriginEl = null;
+let activeSubpageState = null; // { config, svg, data }
+let subpageCloseTimer = null;
+let legendPlaceholderEl = null;
 
 // 运行时各张地图的状态
 const mapStates = new Map();
@@ -175,11 +223,239 @@ function updateAllStats() {
   statsEl.textContent = `总足迹 ${grandVisited}/${grandTotal} · 总分 ${grandScore}`;
 }
 
-function showTooltip(e, name, level) {
-  tooltipEl.textContent = `${name} · ${LEVEL_MAP[level] || '没去过'}`;
+function showTooltip(e, name, level, hasSubpage = false) {
+  const suffix = hasSubpage && !isEditMode ? ' · 点击查看详情' : '';
+  tooltipEl.textContent = `${name} · ${LEVEL_MAP[level] || '没去过'}${suffix}`;
   tooltipEl.hidden = false;
   moveTooltip(e);
 }
+
+function getFlipTransform(originEl) {
+  if (!originEl) return 'scale(0.85)';
+  const originRect = originEl.getBoundingClientRect();
+  const modalRect = subpageModalEl.getBoundingClientRect();
+  const dx = originRect.left + originRect.width / 2 - (modalRect.left + modalRect.width / 2);
+  const dy = originRect.top + originRect.height / 2 - (modalRect.top + modalRect.height / 2);
+  const sx = Math.max(0.06, Math.min(1, originRect.width / (modalRect.width || 1)));
+  const sy = Math.max(0.06, Math.min(1, originRect.height / (modalRect.height || 1)));
+  return `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`;
+}
+
+function cleanupFloatingLegend() {
+  if (!legendCardEl) return;
+  legendCardEl.classList.remove('is-floating');
+  legendCardEl.style.position = '';
+  legendCardEl.style.left = '';
+  legendCardEl.style.top = '';
+  legendCardEl.style.width = '';
+  legendCardEl.style.margin = '';
+  legendCardEl.style.zIndex = '';
+  legendCardEl.style.transform = '';
+  legendCardEl.style.transition = '';
+  if (legendPlaceholderEl && legendPlaceholderEl.parentNode) {
+    legendPlaceholderEl.parentNode.removeChild(legendPlaceholderEl);
+  }
+  legendPlaceholderEl = null;
+}
+
+function updateSubpageStats() {
+  if (!activeSubpageState || !activeSubpageState.svg) return;
+  const { config, svg } = activeSubpageState;
+  const group = svg.querySelector(config.regionGroupSelector);
+  const regions = group ? Array.from(group.children) : [];
+
+  let visited = 0;
+  let score = 0;
+  regions.forEach((el) => {
+    const lv = Number(el.getAttribute('level') || 0);
+    if (lv > 0) {
+      visited += 1;
+      score += lv;
+    }
+  });
+
+  const scoreTextEl = svg.querySelector(config.scoreSelector);
+  if (scoreTextEl) {
+    scoreTextEl.textContent = `分数: ${score}`;
+  }
+
+  const pct = regions.length ? ((visited / regions.length) * 100).toFixed(1) : '0.0';
+  subpageStatEl.textContent = `已去过 ${visited}/${regions.length}(${pct}%) · ${score}分`;
+}
+
+async function loadSubpageMap(subpageConfig) {
+  subpageStatEl.textContent = '加载中...';
+  subpageUpdatedEl.textContent = '';
+  subpageCopyBtn.hidden = !isEditMode;
+  subpageBodyEl.innerHTML = '<p style="font-weight:700;">地图加载中...</p>';
+
+  try {
+    const [svgRes, dataRes] = await Promise.all([
+      fetch(subpageConfig.svg),
+      fetch(`${subpageConfig.data}?t=${Date.now()}`),
+    ]);
+
+    if (!svgRes.ok) throw new Error(`无法加载地图文件: ${subpageConfig.svg}`);
+    if (!dataRes.ok) throw new Error(`无法加载数据文件: ${subpageConfig.data}`);
+
+    const svgText = await svgRes.text();
+    const data = await dataRes.json();
+
+    subpageBodyEl.innerHTML = svgText;
+    const svg = subpageBodyEl.querySelector('svg');
+    const group = svg.querySelector(subpageConfig.regionGroupSelector);
+    const levels = (data && data.levels) || {};
+
+    if (group) {
+      Array.from(group.children).forEach((regionEl) => {
+        const name = regionEl.id;
+        const lv = Number(levels[name] || 0);
+        regionEl.setAttribute('level', String(lv));
+
+        regionEl.addEventListener('mouseenter', (e) => {
+          showTooltip(e, name, Number(regionEl.getAttribute('level') || 0));
+        });
+        regionEl.addEventListener('mousemove', moveTooltip);
+        regionEl.addEventListener('mouseleave', hideTooltip);
+
+        if (isEditMode) {
+          regionEl.addEventListener('click', (e) => openPicker(e, '__subpage__', regionEl));
+        }
+      });
+    }
+
+    if (data && data.updatedAt) {
+      subpageUpdatedEl.textContent = `更新于 ${data.updatedAt}`;
+    }
+
+    activeSubpageState = { config: subpageConfig, svg, data };
+    updateSubpageStats();
+  } catch (err) {
+    subpageBodyEl.innerHTML = `<p style="font-weight:700;">加载失败：${err.message}</p>`;
+    subpageStatEl.textContent = '加载失败';
+  }
+}
+
+function openSubpage(subpageConfig, originEl) {
+  if (subpageCloseTimer) {
+    clearTimeout(subpageCloseTimer);
+    subpageCloseTimer = null;
+    cleanupFloatingLegend();
+  }
+
+  hideTooltip();
+  closePicker();
+  activeSubpageOriginEl = originEl;
+  activeSubpageState = null;
+  subpageTitleEl.textContent = subpageConfig.title || originEl.id;
+
+  // 先记录右侧等级说明栏当前在视口中的位置（宽屏下跟随弹窗滑到侧边）
+  const shouldFloatLegend = legendCardEl && subpageLegendSlotEl && window.innerWidth > 960;
+  let legendBeforeRect = null;
+  if (shouldFloatLegend) {
+    legendBeforeRect = legendCardEl.getBoundingClientRect();
+    legendPlaceholderEl = document.createElement('div');
+    legendPlaceholderEl.style.flex = '0 0 264px';
+    legendPlaceholderEl.style.width = `${legendBeforeRect.width}px`;
+    legendPlaceholderEl.style.height = `${legendBeforeRect.height}px`;
+    legendCardEl.parentNode.insertBefore(legendPlaceholderEl, legendCardEl);
+
+    legendCardEl.style.transition = 'none';
+    legendCardEl.style.position = 'fixed';
+    legendCardEl.style.left = `${legendBeforeRect.left}px`;
+    legendCardEl.style.top = `${legendBeforeRect.top}px`;
+    legendCardEl.style.width = `${legendBeforeRect.width}px`;
+    legendCardEl.style.margin = '0';
+    legendCardEl.style.zIndex = '60';
+    legendCardEl.style.transform = 'translate(0px, 0px)';
+  }
+
+  // 先无过渡放置到弹窗目标尺寸，测量后再应用从点击省份出发的初始变换
+  subpageModalEl.style.transition = 'none';
+  subpageModalEl.style.transform = 'none';
+  subpageModalEl.style.opacity = '0';
+  subpageBackdropEl.classList.remove('is-open');
+  subpageBackdropEl.hidden = false;
+
+  const startTransform = getFlipTransform(originEl);
+  const slotRect = shouldFloatLegend ? subpageLegendSlotEl.getBoundingClientRect() : null;
+
+  subpageModalEl.style.transform = startTransform;
+  subpageModalEl.style.opacity = '0.35';
+
+  // 强制回流后同步开启动画：弹窗展开 + 等级说明栏平滑滑到弹窗侧边
+  void subpageModalEl.offsetWidth;
+  subpageModalEl.style.transition = '';
+  subpageBackdropEl.classList.add('is-open');
+  subpageModalEl.style.transform = 'translate(0px, 0px) scale(1, 1)';
+  subpageModalEl.style.opacity = '1';
+
+  if (shouldFloatLegend && legendBeforeRect && slotRect) {
+    legendCardEl.style.transition = '';
+    legendCardEl.classList.add('is-floating');
+    const ldx = slotRect.left - legendBeforeRect.left;
+    const ldy = slotRect.top - legendBeforeRect.top;
+    legendCardEl.style.transform = `translate(${ldx}px, ${ldy}px)`;
+  }
+
+  if (subpageConfig.svg && subpageConfig.data) {
+    loadSubpageMap(subpageConfig);
+  }
+}
+
+function closeSubpage() {
+  if (subpageBackdropEl.hidden) return;
+  closePicker();
+  hideTooltip();
+  subpageBackdropEl.classList.remove('is-open');
+  subpageModalEl.style.transform = getFlipTransform(activeSubpageOriginEl);
+  subpageModalEl.style.opacity = '0';
+
+  // 等级说明栏同步滑回原本的页面右侧位置
+  if (legendCardEl && legendCardEl.classList.contains('is-floating')) {
+    legendCardEl.style.transform = 'translate(0px, 0px)';
+  }
+
+  if (subpageCloseTimer) clearTimeout(subpageCloseTimer);
+  subpageCloseTimer = setTimeout(() => {
+    subpageBackdropEl.hidden = true;
+    subpageModalEl.style.transform = '';
+    subpageModalEl.style.opacity = '';
+    cleanupFloatingLegend();
+    activeSubpageOriginEl = null;
+    activeSubpageState = null;
+    subpageCloseTimer = null;
+  }, 360);
+}
+
+subpageCopyBtn.addEventListener('click', async () => {
+  if (!activeSubpageState || !activeSubpageState.data) return;
+  const today = new Date().toISOString().slice(0, 10);
+  const output = {
+    updatedAt: today,
+    levels: activeSubpageState.data.levels,
+  };
+  const text = JSON.stringify(output, null, 2) + '\n';
+  try {
+    await navigator.clipboard.writeText(text);
+    subpageCopyBtn.textContent = '已复制！';
+    setTimeout(() => {
+      subpageCopyBtn.textContent = '复制 JSON';
+    }, 1500);
+  } catch {
+    window.prompt(`请手动复制 ${activeSubpageState.config.data} 的 JSON：`, text);
+  }
+});
+
+subpageCloseEl.addEventListener('click', closeSubpage);
+subpageBackdropEl.addEventListener('click', (e) => {
+  if (e.target === subpageBackdropEl || e.target.classList.contains('subpage-stage')) {
+    closeSubpage();
+  }
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeSubpage();
+});
 
 function moveTooltip(e) {
   const offset = 14;
@@ -197,6 +473,11 @@ function openPicker(e, mapId, regionEl) {
   e.stopPropagation();
   activeEditContext = { mapId, regionEl };
   pickerTitleEl.textContent = regionEl.id;
+
+  const subpageConfig =
+    mapId !== '__subpage__' && PROVINCE_SUBPAGES[mapId] && PROVINCE_SUBPAGES[mapId][regionEl.id];
+  btnOpenSubpage.hidden = !subpageConfig;
+
   pickerEl.hidden = false;
 
   const left = Math.max(8, Math.min(e.clientX - 68, window.innerWidth - pickerEl.offsetWidth - 8));
@@ -265,19 +546,27 @@ async function renderMapSection(config) {
     const levels = (data && data.levels) || {};
 
     if (group) {
+      const subpages = PROVINCE_SUBPAGES[config.id] || {};
       Array.from(group.children).forEach((regionEl) => {
         const name = regionEl.id;
         const lv = Number(levels[name] || 0);
+        const subpageConfig = subpages[name];
         regionEl.setAttribute('level', String(lv));
 
+        if (subpageConfig && !isEditMode) {
+          regionEl.dataset.hasSubpage = 'true';
+        }
+
         regionEl.addEventListener('mouseenter', (e) => {
-          showTooltip(e, name, Number(regionEl.getAttribute('level') || 0));
+          showTooltip(e, name, Number(regionEl.getAttribute('level') || 0), Boolean(subpageConfig));
         });
         regionEl.addEventListener('mousemove', moveTooltip);
         regionEl.addEventListener('mouseleave', hideTooltip);
 
         if (isEditMode) {
           regionEl.addEventListener('click', (e) => openPicker(e, config.id, regionEl));
+        } else if (subpageConfig) {
+          regionEl.addEventListener('click', () => openSubpage(subpageConfig, regionEl));
         }
       });
     }
@@ -503,16 +792,36 @@ function setupScrollSpy() {
 }
 
 // 编辑模式交互
+btnOpenSubpage.addEventListener('click', (e) => {
+  e.stopPropagation();
+  if (!activeEditContext) return;
+  const { mapId, regionEl } = activeEditContext;
+  const subpageConfig = PROVINCE_SUBPAGES[mapId] && PROVINCE_SUBPAGES[mapId][regionEl.id];
+  if (subpageConfig) {
+    openSubpage(subpageConfig, regionEl);
+  }
+});
+
 pickerEl.addEventListener('click', (e) => {
   e.stopPropagation();
   const btn = e.target.closest('button[data-level]');
   if (!btn || !activeEditContext) return;
 
   const { mapId, regionEl } = activeEditContext;
+  const lv = Number(btn.dataset.level);
+
+  if (mapId === '__subpage__') {
+    if (!activeSubpageState) return;
+    regionEl.setAttribute('level', String(lv));
+    activeSubpageState.data.levels[regionEl.id] = lv;
+    updateSubpageStats();
+    closePicker();
+    return;
+  }
+
   const state = mapStates.get(mapId);
   if (!state) return;
 
-  const lv = Number(btn.dataset.level);
   regionEl.setAttribute('level', String(lv));
   state.data.levels[regionEl.id] = lv;
   updateAllStats();

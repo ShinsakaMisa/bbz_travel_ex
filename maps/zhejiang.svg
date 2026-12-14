@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg class="svg-zhejiang" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 840">
+<style>
+.svg-zhejiang text {
+	font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+	font-weight: 700;
+	fill: #111;
+	font-size: 28px;
+	user-select: none;
+	pointer-events: none;
+}
+.svg-zhejiang .svg-title,
+.svg-zhejiang .svg-score { font-size: 50px; }
+.svg-zhejiang .fs22 { font-size: 22px; }
+.svg-zhejiang .regions path {
+	fill-rule: evenodd;
+	clip-rule: evenodd;
+	fill: #FFF;
+	stroke: #000;
+	stroke-width: 4;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	pointer-events: auto;
+	transition: filter 0.15s ease;
+}
+.svg-zhejiang .regions path:hover {
+	filter: brightness(0.95);
+}
+.svg-zhejiang .regions path[level="5"] { fill: #FF7E7E; }
+.svg-zhejiang .regions path[level="4"] { fill: #FFB57E; }
+.svg-zhejiang .regions path[level="3"] { fill: #FFE57E; }
+.svg-zhejiang .regions path[level="2"] { fill: #A8FFBE; }
+.svg-zhejiang .regions path[level="1"] { fill: #88AEFF; }
+</style>
+<text x="48" y="108" class="svg-title">浙江制霸</text>
+<text class="svg-score" x="48" y="176">分数: 0</text>
+<text x="50" y="218" class="fs22" style="opacity:0.65;">shinsakamisa.com</text>
+<g class="regions">
+	<path id="湖州" d="M368,52 h162 v130 h-190 v-98 h28 V52 Z"/>
+	<path id="嘉兴" d="M530,52 h160 v34 h46 v78 h-96 v18 h-110 V52 Z"/>
+	<path id="杭州" d="M340,182 h270 v76 h-56 v42 h-94 v100 h-110 v68 h-200 v-124 h90 v-84 h100 V182 Z"/>
+	<path id="绍兴" d="M554,258 h122 v172 h-156 v-30 h-60 v-100 h94 V258 Z"/>
+	<path id="宁波" d="M676,238 h138 v58 h34 v78 h-48 v56 h-124 V238 Z"/>
+	<path id="舟山" d="M876,244 h72 v56 h-72 V244 Z M892,190 h42 v34 h-42 V190 Z"/>
+	<path id="衢州" d="M130,468 h220 v126 h-72 v32 h-148 V468 Z"/>
+	<path id="金华" d="M350,400 h170 v30 h60 v140 h-40 v24 h-190 V400 Z"/>
+	<path id="台州" d="M580,430 h220 v78 h-28 v92 h-232 v-30 h40 V430 Z"/>
+	<path id="丽水" d="M240,626 h38 v-32 h262 v102 h-36 v88 h-216 v-66 h-48 V626 Z"/>
+	<path id="温州" d="M540,600 h232 v64 h-46 v68 h-52 v68 h-170 v-104 h36 V600 Z"/>
+</g>
+<g id="浙江地名" text-anchor="middle">
+	<text x="440" y="130">湖州</text>
+	<text x="615" y="130">嘉兴</text>
+	<text x="355" y="340">杭州</text>
+	<text x="585" y="362">绍兴</text>
+	<text x="748" y="346">宁波</text>
+	<text x="912" y="282" class="fs22">舟山</text>
+	<text x="232" y="556">衢州</text>
+	<text x="462" y="518">金华</text>
+	<text x="680" y="528">台州</text>
+	<text x="392" y="698">丽水</text>
+	<text x="620" y="712">温州</text>
+</g>
+</svg>
