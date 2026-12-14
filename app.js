@@ -170,8 +170,11 @@ function renderNav() {
         navClickLockId = null;
       }, 700);
 
-      const marginTop = Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
-      const top = target.getBoundingClientRect().top + window.scrollY - marginTop;
+      const topbarEl = document.querySelector('.topbar');
+      const topbarHeight = topbarEl ? topbarEl.getBoundingClientRect().height : 0;
+      const cssMarginTop = Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+      const offset = Math.max(cssMarginTop, topbarHeight + 14);
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     });
     navEl.appendChild(a);
@@ -916,7 +919,12 @@ function setupScrollBackground() {
 
   const updateBg = () => {
     ticking = false;
-    const viewCenter = window.scrollY + window.innerHeight * 0.5;
+    const isNarrow = window.innerWidth <= 860;
+    const probeOffset = isNarrow
+      ? Math.min(window.innerHeight * 0.36, 300)
+      : window.innerHeight * 0.5;
+    const viewProbe = window.scrollY + probeOffset;
+
     const anchors = sections.map((s) => {
       const rect = s.el.getBoundingClientRect();
       return {
@@ -930,19 +938,33 @@ function setupScrollBackground() {
     const weights = new Map(anchors.map((a) => [a.id, 0]));
     let rgb = anchors[0].rgb;
 
-    if (viewCenter <= anchors[0].center) {
+    const atTop = window.scrollY <= 8;
+    const atBottom =
+      window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8;
+
+    if (atTop || viewProbe <= anchors[0].center) {
       rgb = anchors[0].rgb;
       weights.set(anchors[0].id, 1);
-    } else if (viewCenter >= anchors[anchors.length - 1].center) {
+    } else if (atBottom || viewProbe >= anchors[anchors.length - 1].center) {
       rgb = anchors[anchors.length - 1].rgb;
       weights.set(anchors[anchors.length - 1].id, 1);
     } else {
       for (let i = 0; i < anchors.length - 1; i++) {
         const a = anchors[i];
         const b = anchors[i + 1];
-        if (viewCenter >= a.center && viewCenter <= b.center) {
+        if (viewProbe >= a.center && viewProbe <= b.center) {
           const span = b.center - a.center || 1;
-          const t = Math.max(0, Math.min(1, (viewCenter - a.center) / span));
+          const rawT = Math.max(0, Math.min(1, (viewProbe - a.center) / span));
+          // 每个地图中心附近保留纯色稳定区间（前 25% 和后 25%），仅在跨越两图交界时平滑渐变
+          let t;
+          if (rawT <= 0.25) {
+            t = 0;
+          } else if (rawT >= 0.75) {
+            t = 1;
+          } else {
+            const u = (rawT - 0.25) / 0.5;
+            t = u * u * (3 - 2 * u);
+          }
           rgb = [
             Math.round(a.rgb[0] + (b.rgb[0] - a.rgb[0]) * t),
             Math.round(a.rgb[1] + (b.rgb[1] - a.rgb[1]) * t),
