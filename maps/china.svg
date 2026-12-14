@@ -37,7 +37,21 @@
 .svg-china .regions path[level="3"] { fill: #FFE57E; }
 .svg-china .regions path[level="2"] { fill: #A8FFBE; }
 .svg-china .regions path[level="1"] { fill: #88AEFF; }
+.svg-china text.subpage-label {
+	fill: url(#rainbow-china);
+}
 </style>
+<defs>
+	<linearGradient id="rainbow-china" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse" spreadMethod="repeat">
+		<stop offset="0%" stop-color="#D90479"/>
+		<stop offset="20%" stop-color="#FF9F1C"/>
+		<stop offset="40%" stop-color="#00B87C"/>
+		<stop offset="60%" stop-color="#0077FF"/>
+		<stop offset="80%" stop-color="#7B2CBF"/>
+		<stop offset="100%" stop-color="#D90479"/>
+		<animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="120 120" dur="3s" repeatCount="indefinite"/>
+	</linearGradient>
+</defs>
 <text x="425" y="119" class="svg-title">中国制霸</text>
 <g class="regions">
 	<path id="黑龙江" d="M1100,33v158H894V33H1100z"/>
@@ -93,8 +107,8 @@
 	<text x="846" y="575">江</text>
 	<text x="846" y="605">苏</text>
 	<text x="888" y="635">上海</text>
-	<text x="872" y="685">浙</text>
-	<text x="872" y="715">江</text>
+	<text x="872" y="685" class="subpage-label">浙</text>
+	<text x="872" y="715" class="subpage-label">江</text>
 	<text x="844" y="783">福</text>
 	<text x="844" y="813">建</text>
 	<text x="925" y="826">台</text>
@@ -115,7 +129,7 @@
 	<text x="411" y="334">肃</text>
 	<text x="301" y="520">青海</text>
 	<text x="453" y="660">四川</text>
-	<text x="432" y="805">云南</text>
+	<text x="432" y="805" class="subpage-label">云南</text>
 	<text x="579" y="839">广西</text>
 	<text x="566" y="759">贵州</text>
 	<text x="579" y="691">重庆</text>

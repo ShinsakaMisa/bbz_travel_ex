@@ -93,7 +93,6 @@ const editBarEl = document.getElementById('edit-bar');
 const pickerEl = document.getElementById('level-picker');
 const pickerTitleEl = document.getElementById('picker-title');
 const btnExitEdit = document.getElementById('btn-exit-edit');
-const blogLinkEl = document.getElementById('blog-link');
 const subpageBackdropEl = document.getElementById('subpage-backdrop');
 const subpageModalEl = document.getElementById('subpage-modal');
 const subpageTitleEl = document.getElementById('subpage-title');
@@ -114,18 +113,6 @@ let legendPlaceholderEl = null;
 // 运行时各张地图的状态
 const mapStates = new Map();
 let activeEditContext = null; // { mapId, regionEl }
-
-function isEmbedded() {
-  try {
-    return window.self !== window.top;
-  } catch {
-    return true;
-  }
-}
-
-if (blogLinkEl && !isEmbedded()) {
-  blogLinkEl.hidden = false;
-}
 
 if (isEditMode) {
   document.body.classList.add('is-edit');
@@ -179,7 +166,9 @@ function renderNav() {
         navClickLockId = null;
       }, 700);
 
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const marginTop = Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+      const top = target.getBoundingClientRect().top + window.scrollY - marginTop;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     });
     navEl.appendChild(a);
   });

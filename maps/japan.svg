@@ -36,7 +36,21 @@
 .svg-japan .regions path[level="3"] { fill: #FFE57E; }
 .svg-japan .regions path[level="2"] { fill: #A8FFBE; }
 .svg-japan .regions path[level="1"] { fill: #88AEFF; }
+.svg-japan text.subpage-label {
+	fill: url(#rainbow-japan);
+}
 </style>
+<defs>
+	<linearGradient id="rainbow-japan" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse" spreadMethod="repeat">
+		<stop offset="0%" stop-color="#D90479"/>
+		<stop offset="20%" stop-color="#FF9F1C"/>
+		<stop offset="40%" stop-color="#00B87C"/>
+		<stop offset="60%" stop-color="#0077FF"/>
+		<stop offset="80%" stop-color="#7B2CBF"/>
+		<stop offset="100%" stop-color="#D90479"/>
+		<animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="100 100" dur="3s" repeatCount="indefinite"/>
+	</linearGradient>
+</defs>
 <text x="64" y="130" class="svg-title">日本制霸</text>
 <text class="svg-score" x="64" y="210">分数: 0</text>
 <text x="66" y="256" style="font-size:24px;opacity:0.65;">shinsakamisa.com</text>
@@ -117,7 +131,7 @@
 	<text x="871" y="684">埼玉</text>
 	<text x="982" y="734">千</text>
 	<text x="982" y="760">叶</text>
-	<text x="886" y="728">东京</text>
+	<text x="886" y="728" class="subpage-label">东京</text>
 	<text x="875" y="766" class="fs18">神奈川</text>
 	<!-- 中部 -->
 	<text x="768" y="580">新潟</text>
