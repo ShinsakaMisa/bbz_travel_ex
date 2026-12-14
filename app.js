@@ -100,6 +100,16 @@ function renderSharedLegend() {
   });
 }
 
+function setActiveNav(activeId) {
+  const navLinks = navEl.querySelectorAll('.map-nav-btn');
+  navLinks.forEach((link) => {
+    link.classList.toggle('active', link.dataset.mapId === activeId);
+  });
+}
+
+let navClickLockId = null;
+let navClickLockTimer = null;
+
 function renderNav() {
   navEl.innerHTML = '';
   MAPS.forEach((m, index) => {
@@ -108,6 +118,21 @@ function renderNav() {
     a.href = `#section-${m.id}`;
     a.dataset.mapId = m.id;
     a.textContent = m.name;
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.getElementById(`section-${m.id}`);
+      if (!target) return;
+
+      // 点击后立即高亮，并在平滑滚动期间锁定，避免途经其他地图时误切
+      setActiveNav(m.id);
+      navClickLockId = m.id;
+      if (navClickLockTimer) clearTimeout(navClickLockTimer);
+      navClickLockTimer = setTimeout(() => {
+        navClickLockId = null;
+      }, 700);
+
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
     navEl.appendChild(a);
   });
 }
@@ -418,26 +443,63 @@ function setupMapZoom(section, canvasEl, svg) {
   );
 }
 
-// 滚动时自动高亮顶部导航按钮
+// 滚动时根据视口位置准确高亮顶部导航按钮（含页面触底兜底）
 function setupScrollSpy() {
-  const sections = Array.from(document.querySelectorAll('.map-section'));
-  const navLinks = Array.from(document.querySelectorAll('.map-nav-btn'));
-  if (!sections.length || !('IntersectionObserver' in window)) return;
+  const sections = MAPS.map((m) => ({
+    id: m.id,
+    el: document.getElementById(`section-${m.id}`),
+  })).filter((s) => s.el);
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const id = entry.target.id.replace('section-', '');
-        navLinks.forEach((link) => {
-          link.classList.toggle('active', link.dataset.mapId === id);
-        });
-      });
-    },
-    { rootMargin: '-25% 0px -55% 0px' }
-  );
+  if (!sections.length) return;
 
-  sections.forEach((sec) => observer.observe(sec));
+  let ticking = false;
+
+  const updateActive = () => {
+    ticking = false;
+    if (navClickLockId) return;
+
+    // 滚动到页面底部时，直接高亮最后一张地图（避免底部地图较短无法触发）
+    const atBottom =
+      window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+    if (atBottom) {
+      setActiveNav(sections[sections.length - 1].id);
+      return;
+    }
+
+    // 以顶部导航栏下方约 30% 视口处作为判定线，选出最后一个顶部越过该线的地图
+    const probeY = Math.max(120, window.innerHeight * 0.3);
+    let activeId = sections[0].id;
+
+    for (const s of sections) {
+      const rect = s.el.getBoundingClientRect();
+      if (rect.top <= probeY) {
+        activeId = s.id;
+      }
+    }
+
+    setActiveNav(activeId);
+  };
+
+  const onScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(updateActive);
+    }
+  };
+
+  // 用户主动用滚轮或触摸滚动时，立即解除点击锁定
+  const releaseLock = () => {
+    if (navClickLockId) {
+      navClickLockId = null;
+      if (navClickLockTimer) clearTimeout(navClickLockTimer);
+    }
+  };
+
+  window.addEventListener('wheel', releaseLock, { passive: true });
+  window.addEventListener('touchstart', releaseLock, { passive: true });
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  updateActive();
 }
 
 // 编辑模式交互
