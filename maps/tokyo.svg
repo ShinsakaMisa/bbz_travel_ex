@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<svg class="svg-tokyo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1580 790">
+<svg class="svg-tokyo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1580 790" data-landscape-viewbox="0 0 1580 790" data-portrait-viewbox="0 0 900 1416">
 <style>
 .svg-tokyo text {
 	font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
@@ -40,130 +40,139 @@
 </style>
 <text x="42" y="92" class="svg-title">东京制霸</text>
 <text class="svg-score" x="280" y="92">分数: 0</text>
-<g class="regions">
-	<!-- 西多摩（3町1村 + 4市） -->
-	<path id="奥多摩" d="M32,160 h188 v200 h-188 V160 Z"/>
-	<path id="桧原" d="M32,360 h188 v180 h-188 V360 Z"/>
-	<path id="青梅" d="M220,160 h144 v112 h-144 V160 Z"/>
-	<path id="瑞穗" d="M364,184 h84 v88 h-84 V184 Z"/>
-	<path id="日之出" d="M220,272 h96 v88 h-96 V272 Z"/>
-	<path id="羽村" d="M316,272 h96 v52 h-96 V272 Z"/>
-	<path id="福生" d="M316,324 h96 v60 h-96 V324 Z"/>
-	<path id="秋留野" d="M220,360 h96 v24 h64 v80 h-160 V360 Z"/>
-	<!-- 北多摩（17市） -->
-	<path id="武藏村山" d="M448,200 h84 v116 h-120 v-44 h36 V200 Z"/>
-	<path id="东大和" d="M532,200 h88 v116 h-88 V200 Z"/>
-	<path id="东村山" d="M620,184 h88 v92 h-88 V184 Z"/>
-	<path id="清濑" d="M708,164 h112 v64 h-112 V164 Z"/>
-	<path id="东久留米" d="M708,228 h112 v64 h-112 V228 Z"/>
-	<path id="西东京" d="M820,228 h60 v124 h-124 v-60 h64 V228 Z"/>
-	<path id="小平" d="M620,276 h88 v16 h48 v44 h-184 v-20 h48 V276 Z"/>
-	<path id="昭岛" d="M380,384 h32 v-68 h56 v148 h-88 V384 Z"/>
-	<path id="立川" d="M468,316 h104 v148 h-104 V316 Z"/>
-	<path id="国分寺" d="M572,336 h108 v64 h-108 V336 Z"/>
-	<path id="国立" d="M572,400 h72 v76 h-72 V400 Z"/>
-	<path id="小金井" d="M680,336 h76 v80 h-76 V336 Z"/>
-	<path id="武藏野" d="M756,352 h124 v56 h-124 V352 Z"/>
-	<path id="三鹰" d="M756,408 h124 v60 h-124 V408 Z"/>
-	<path id="府中" d="M644,400 h36 v16 h76 v104 h-112 V400 Z"/>
-	<path id="调布" d="M756,468 h124 v64 h-124 V468 Z"/>
-	<path id="狛江" d="M816,532 h64 v52 h-64 V532 Z"/>
-	<!-- 南多摩（5市） -->
-	<path id="八王子" d="M240,464 h244 v176 h-244 V464 Z"/>
-	<path id="日野" d="M484,464 h88 v12 h72 v80 h-160 V464 Z"/>
-	<path id="多摩" d="M484,556 h160 v-36 h44 v120 h-204 V556 Z"/>
-	<path id="稻城" d="M688,520 h68 v12 h60 v92 h-128 V520 Z"/>
-	<path id="町田" d="M380,640 h308 v72 h-92 v48 h-124 v-48 h-92 V640 Z"/>
-	<!-- 东京 23 特别区 -->
-	<path id="板桥" d="M990,132 h130 v96 h-130 V132 Z"/>
-	<path id="北" d="M1120,132 h94 v96 h-94 V132 Z"/>
-	<path id="足立" d="M1214,132 h166 v96 h-166 V132 Z"/>
-	<path id="葛饰" d="M1380,172 h120 v116 h-120 V172 Z"/>
-	<path id="练马" d="M880,228 h156 v128 h-156 V228 Z"/>
-	<path id="丰岛" d="M1036,228 h114 v84 h-114 V228 Z"/>
-	<path id="文京" d="M1150,228 h64 v66 h42 v52 h-106 V228 Z"/>
-	<path id="荒川" d="M1214,228 h110 v66 h-110 V228 Z"/>
-	<path id="台东" d="M1256,294 h94 v88 h-94 V294 Z"/>
-	<path id="墨田" d="M1324,228 h56 v60 h46 v94 h-76 v-88 h-26 V228 Z"/>
-	<path id="江户川" d="M1426,288 h112 v210 h-112 V288 Z"/>
-	<path id="杉并" d="M880,356 h116 v108 h-116 V356 Z"/>
-	<path id="中野" d="M996,356 h80 v96 h-80 V356 Z"/>
-	<path id="新宿" d="M1036,312 h114 v140 h-74 v-96 h-40 V312 Z"/>
-	<path id="千代田" d="M1150,346 h106 v100 h-106 V346 Z"/>
-	<path id="中央" d="M1256,382 h82 v106 h-82 V382 Z"/>
-	<path id="江东" d="M1338,382 h88 v154 h-100 v-48 h12 V382 Z"/>
-	<path id="世田谷" d="M880,464 h116 v-12 h62 v140 h-178 V464 Z"/>
-	<path id="涩谷" d="M1058,452 h92 v84 h-92 V452 Z"/>
-	<path id="港" d="M1150,446 h106 v42 h14 v68 h-120 V446 Z"/>
-	<path id="目黑" d="M1058,536 h92 v84 h-92 V536 Z"/>
-	<path id="品川" d="M1150,556 h112 v80 h-112 V556 Z"/>
-	<path id="大田" d="M1016,592 h42 v28 h92 v16 h112 v92 h-148 v-36 h-98 V592 Z"/>
-	<!-- 岛屿部 -->
-	<path id="伊豆诸岛" d="M1326,620 h204 v52 h-204 V620 Z"/>
-	<path id="小笠原诸岛" d="M1326,684 h204 v52 h-204 V684 Z"/>
+
+<!-- 多摩市部（竖屏时移至下半部分） -->
+<g class="tokyo-tama-group" data-portrait-transform="translate(-6, 620)">
+	<g class="regions">
+		<!-- 西多摩（3町1村 + 4市） -->
+		<path id="奥多摩" d="M32,160 h188 v200 h-188 V160 Z"/>
+		<path id="桧原" d="M32,360 h188 v180 h-188 V360 Z"/>
+		<path id="青梅" d="M220,160 h144 v112 h-144 V160 Z"/>
+		<path id="瑞穗" d="M364,184 h84 v88 h-84 V184 Z"/>
+		<path id="日之出" d="M220,272 h96 v88 h-96 V272 Z"/>
+		<path id="羽村" d="M316,272 h96 v52 h-96 V272 Z"/>
+		<path id="福生" d="M316,324 h96 v60 h-96 V324 Z"/>
+		<path id="秋留野" d="M220,360 h96 v24 h64 v80 h-160 V360 Z"/>
+		<!-- 北多摩（17市） -->
+		<path id="武藏村山" d="M448,200 h84 v116 h-120 v-44 h36 V200 Z"/>
+		<path id="东大和" d="M532,200 h88 v116 h-88 V200 Z"/>
+		<path id="东村山" d="M620,184 h88 v92 h-88 V184 Z"/>
+		<path id="清濑" d="M708,164 h112 v64 h-112 V164 Z"/>
+		<path id="东久留米" d="M708,228 h112 v64 h-112 V228 Z"/>
+		<path id="西东京" d="M820,228 h60 v124 h-124 v-60 h64 V228 Z"/>
+		<path id="小平" d="M620,276 h88 v16 h48 v44 h-184 v-20 h48 V276 Z"/>
+		<path id="昭岛" d="M380,384 h32 v-68 h56 v148 h-88 V384 Z"/>
+		<path id="立川" d="M468,316 h104 v148 h-104 V316 Z"/>
+		<path id="国分寺" d="M572,336 h108 v64 h-108 V336 Z"/>
+		<path id="国立" d="M572,400 h72 v76 h-72 V400 Z"/>
+		<path id="小金井" d="M680,336 h76 v80 h-76 V336 Z"/>
+		<path id="武藏野" d="M756,352 h124 v56 h-124 V352 Z"/>
+		<path id="三鹰" d="M756,408 h124 v60 h-124 V408 Z"/>
+		<path id="府中" d="M644,400 h36 v16 h76 v104 h-112 V400 Z"/>
+		<path id="调布" d="M756,468 h124 v64 h-124 V468 Z"/>
+		<path id="狛江" d="M816,532 h64 v52 h-64 V532 Z"/>
+		<!-- 南多摩（5市） -->
+		<path id="八王子" d="M240,464 h244 v176 h-244 V464 Z"/>
+		<path id="日野" d="M484,464 h88 v12 h72 v80 h-160 V464 Z"/>
+		<path id="多摩" d="M484,556 h160 v-36 h44 v120 h-204 V556 Z"/>
+		<path id="稻城" d="M688,520 h68 v12 h60 v92 h-128 V520 Z"/>
+		<path id="町田" d="M380,640 h308 v72 h-92 v48 h-124 v-48 h-92 V640 Z"/>
+	</g>
+	<g text-anchor="middle">
+		<!-- 西多摩 -->
+		<text x="126" y="268" class="fs22">奥多摩</text>
+		<text x="126" y="458" class="fs22">桧原</text>
+		<text x="292" y="224" class="fs22">青梅</text>
+		<text x="406" y="236" class="fs17">瑞穗</text>
+		<text x="268" y="324" class="fs17">日之出</text>
+		<text x="364" y="305" class="fs17">羽村</text>
+		<text x="364" y="361" class="fs17">福生</text>
+		<text x="292" y="428" class="fs22">秋留野</text>
+		<!-- 北多摩 -->
+		<text x="488" y="274" class="fs17">武藏村山</text>
+		<text x="576" y="266" class="fs17">东大和</text>
+		<text x="664" y="238" class="fs17">东村山</text>
+		<text x="764" y="204" class="fs17">清濑</text>
+		<text x="764" y="268" class="fs17">东久留米</text>
+		<text x="822" y="328" class="fs17">西东京</text>
+		<text x="676" y="322" class="fs17">小平</text>
+		<text x="426" y="426" class="fs17">昭岛</text>
+		<text x="520" y="398" class="fs22">立川</text>
+		<text x="626" y="375" class="fs17">国分寺</text>
+		<text x="608" y="446" class="fs17">国立</text>
+		<text x="718" y="384" class="fs17">小金井</text>
+		<text x="818" y="388" class="fs17">武藏野</text>
+		<text x="818" y="446" class="fs20">三鹰</text>
+		<text x="700" y="474" class="fs22">府中</text>
+		<text x="818" y="508" class="fs20">调布</text>
+		<text x="848" y="565" class="fs17">狛江</text>
+		<!-- 南多摩 -->
+		<text x="362" y="560" class="fs22">八王子</text>
+		<text x="556" y="524" class="fs22">日野</text>
+		<text x="582" y="606" class="fs22">多摩</text>
+		<text x="752" y="582" class="fs20">稻城</text>
+		<text x="534" y="694" class="fs22">町田</text>
+	</g>
 </g>
-<!-- 岛屿部框线 -->
-<path class="边框" d="M1302,756 h250 v-154"/>
-<g id="东京地名" text-anchor="middle">
-	<!-- 西多摩 -->
-	<text x="126" y="268" class="fs22">奥多摩</text>
-	<text x="126" y="458" class="fs22">桧原</text>
-	<text x="292" y="224" class="fs22">青梅</text>
-	<text x="406" y="236" class="fs17">瑞穗</text>
-	<text x="268" y="324" class="fs17">日之出</text>
-	<text x="364" y="305" class="fs17">羽村</text>
-	<text x="364" y="361" class="fs17">福生</text>
-	<text x="292" y="428" class="fs22">秋留野</text>
-	<!-- 北多摩 -->
-	<text x="488" y="274" class="fs17">武藏村山</text>
-	<text x="576" y="266" class="fs17">东大和</text>
-	<text x="664" y="238" class="fs17">东村山</text>
-	<text x="764" y="204" class="fs17">清濑</text>
-	<text x="764" y="268" class="fs17">东久留米</text>
-	<text x="822" y="328" class="fs17">西东京</text>
-	<text x="676" y="322" class="fs17">小平</text>
-	<text x="426" y="426" class="fs17">昭岛</text>
-	<text x="520" y="398" class="fs22">立川</text>
-	<text x="626" y="375" class="fs17">国分寺</text>
-	<text x="608" y="446" class="fs17">国立</text>
-	<text x="718" y="384" class="fs17">小金井</text>
-	<text x="818" y="388" class="fs17">武藏野</text>
-	<text x="818" y="446" class="fs20">三鹰</text>
-	<text x="700" y="474" class="fs22">府中</text>
-	<text x="818" y="508" class="fs20">调布</text>
-	<text x="848" y="565" class="fs17">狛江</text>
-	<!-- 南多摩 -->
-	<text x="362" y="560" class="fs22">八王子</text>
-	<text x="556" y="524" class="fs22">日野</text>
-	<text x="582" y="606" class="fs22">多摩</text>
-	<text x="752" y="582" class="fs20">稻城</text>
-	<text x="534" y="694" class="fs22">町田</text>
-	<!-- 东京 23 特别区 -->
-	<text x="1055" y="188">板桥</text>
-	<text x="1167" y="188">北</text>
-	<text x="1297" y="188">足立</text>
-	<text x="1440" y="238">葛饰</text>
-	<text x="958" y="300">练马</text>
-	<text x="1093" y="278">丰岛</text>
-	<text x="1194" y="308" class="fs17">文京</text>
-	<text x="1269" y="268" class="fs17">荒川</text>
-	<text x="1303" y="346">台东</text>
-	<text x="1386" y="344" class="fs17">墨田</text>
-	<text x="1482" y="400">江户川</text>
-	<text x="938" y="418">杉并</text>
-	<text x="1036" y="412" class="fs17">中野</text>
-	<text x="1113" y="392" class="fs17">新宿</text>
-	<text x="1203" y="404" class="fs17">千代田</text>
-	<text x="1297" y="442">中央</text>
-	<text x="1382" y="468">江东</text>
-	<text x="968" y="534">世田谷</text>
-	<text x="1104" y="502">涩谷</text>
-	<text x="1206" y="510">港</text>
-	<text x="1104" y="586">目黑</text>
-	<text x="1206" y="604">品川</text>
-	<text x="1158" y="688">大田</text>
-	<!-- 岛屿部 -->
-	<text x="1428" y="654" class="fs17">伊豆诸岛</text>
-	<text x="1428" y="718" class="fs17">小笠原诸岛</text>
+
+<!-- 东京 23 区部 + 岛屿部（竖屏时移至上半部分） -->
+<g class="tokyo-wards-group" data-portrait-transform="translate(-768, -12)">
+	<g class="regions">
+		<path id="板桥" d="M990,132 h130 v96 h-130 V132 Z"/>
+		<path id="北" d="M1120,132 h94 v96 h-94 V132 Z"/>
+		<path id="足立" d="M1214,132 h166 v96 h-166 V132 Z"/>
+		<path id="葛饰" d="M1380,172 h120 v116 h-120 V172 Z"/>
+		<path id="练马" d="M880,228 h156 v128 h-156 V228 Z"/>
+		<path id="丰岛" d="M1036,228 h114 v84 h-114 V228 Z"/>
+		<path id="文京" d="M1150,228 h64 v66 h42 v52 h-106 V228 Z"/>
+		<path id="荒川" d="M1214,228 h110 v66 h-110 V228 Z"/>
+		<path id="台东" d="M1256,294 h94 v88 h-94 V294 Z"/>
+		<path id="墨田" d="M1324,228 h56 v60 h46 v94 h-76 v-88 h-26 V228 Z"/>
+		<path id="江户川" d="M1426,288 h112 v210 h-112 V288 Z"/>
+		<path id="杉并" d="M880,356 h116 v108 h-116 V356 Z"/>
+		<path id="中野" d="M996,356 h80 v96 h-80 V356 Z"/>
+		<path id="新宿" d="M1036,312 h114 v140 h-74 v-96 h-40 V312 Z"/>
+		<path id="千代田" d="M1150,346 h106 v100 h-106 V346 Z"/>
+		<path id="中央" d="M1256,382 h82 v106 h-82 V382 Z"/>
+		<path id="江东" d="M1338,382 h88 v154 h-100 v-48 h12 V382 Z"/>
+		<path id="世田谷" d="M880,464 h116 v-12 h62 v140 h-178 V464 Z"/>
+		<path id="涩谷" d="M1058,452 h92 v84 h-92 V452 Z"/>
+		<path id="港" d="M1150,446 h106 v42 h14 v68 h-120 V446 Z"/>
+		<path id="目黑" d="M1058,536 h92 v84 h-92 V536 Z"/>
+		<path id="品川" d="M1150,556 h112 v80 h-112 V556 Z"/>
+		<path id="大田" d="M1016,592 h42 v28 h92 v16 h112 v92 h-148 v-36 h-98 V592 Z"/>
+		<!-- 岛屿部 -->
+		<path id="伊豆诸岛" d="M1326,620 h204 v52 h-204 V620 Z"/>
+		<path id="小笠原诸岛" d="M1326,684 h204 v52 h-204 V684 Z"/>
+	</g>
+	<!-- 岛屿部框线 -->
+	<path class="边框" d="M1302,756 h250 v-154"/>
+	<g text-anchor="middle">
+		<text x="1055" y="188">板桥</text>
+		<text x="1167" y="188">北</text>
+		<text x="1297" y="188">足立</text>
+		<text x="1440" y="238">葛饰</text>
+		<text x="958" y="300">练马</text>
+		<text x="1093" y="278">丰岛</text>
+		<text x="1194" y="308" class="fs17">文京</text>
+		<text x="1269" y="268" class="fs17">荒川</text>
+		<text x="1303" y="346">台东</text>
+		<text x="1386" y="344" class="fs17">墨田</text>
+		<text x="1482" y="400">江户川</text>
+		<text x="938" y="418">杉并</text>
+		<text x="1036" y="412" class="fs17">中野</text>
+		<text x="1113" y="392" class="fs17">新宿</text>
+		<text x="1203" y="404" class="fs17">千代田</text>
+		<text x="1297" y="442">中央</text>
+		<text x="1382" y="468">江东</text>
+		<text x="968" y="534">世田谷</text>
+		<text x="1104" y="502">涩谷</text>
+		<text x="1206" y="510">港</text>
+		<text x="1104" y="586">目黑</text>
+		<text x="1206" y="604">品川</text>
+		<text x="1158" y="688">大田</text>
+		<text x="1428" y="654" class="fs17">伊豆诸岛</text>
+		<text x="1428" y="718" class="fs17">小笠原诸岛</text>
+	</g>
 </g>
 </svg>

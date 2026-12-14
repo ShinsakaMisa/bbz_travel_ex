@@ -59,11 +59,6 @@ body {
   display: block;
 }
 
-.page-motif .motif-world {
-  width: min(82vw, 82vh);
-  height: min(82vw, 82vh);
-}
-
 /* 顶部吸顶导航栏 */
 .topbar {
   position: sticky;
@@ -414,7 +409,24 @@ body.is-edit .map-canvas svg .regions > * {
 @media (max-width: 960px) {
   .subpage-modal {
     width: 94vw;
-    height: 86vh;
+    height: auto;
+    max-height: 76vh;
+  }
+
+  .subpage-body {
+    display: block;
+    overflow-y: auto;
+  }
+
+  .subpage-body svg {
+    width: 100%;
+    height: auto;
+    max-height: 62vh;
+    margin: 0 auto;
+  }
+
+  .subpage-body svg.svg-tokyo {
+    max-height: none;
   }
 
   .subpage-legend-slot {

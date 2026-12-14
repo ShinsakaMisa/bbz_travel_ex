@@ -254,11 +254,33 @@ function cleanupFloatingLegend() {
   legendPlaceholderEl = null;
 }
 
+function getRegionElements(svg, selector) {
+  if (!svg) return [];
+  const groups = Array.from(svg.querySelectorAll(selector));
+  return groups.flatMap((g) => Array.from(g.children));
+}
+
+function applyResponsiveSvgLayout(svg) {
+  if (!svg || !svg.dataset.portraitViewbox) return;
+  // 仅在真正窄屏竖屏（手机宽度 <= 560px 且高 > 宽）时拆成上下两半，中屏保持完整横版
+  const isPortrait = window.innerWidth <= 560 && window.innerHeight > window.innerWidth;
+  svg.setAttribute(
+    'viewBox',
+    isPortrait ? svg.dataset.portraitViewbox : svg.dataset.landscapeViewbox
+  );
+  svg.querySelectorAll('[data-portrait-transform]').forEach((el) => {
+    if (isPortrait) {
+      el.setAttribute('transform', el.dataset.portraitTransform);
+    } else {
+      el.removeAttribute('transform');
+    }
+  });
+}
+
 function updateSubpageStats() {
   if (!activeSubpageState || !activeSubpageState.svg) return;
   const { config, svg } = activeSubpageState;
-  const group = svg.querySelector(config.regionGroupSelector);
-  const regions = group ? Array.from(group.children) : [];
+  const regions = getRegionElements(svg, config.regionGroupSelector);
 
   let visited = 0;
   let score = 0;
@@ -299,26 +321,25 @@ async function loadSubpageMap(subpageConfig) {
 
     subpageBodyEl.innerHTML = svgText;
     const svg = subpageBodyEl.querySelector('svg');
-    const group = svg.querySelector(subpageConfig.regionGroupSelector);
+    applyResponsiveSvgLayout(svg);
+    const regions = getRegionElements(svg, subpageConfig.regionGroupSelector);
     const levels = (data && data.levels) || {};
 
-    if (group) {
-      Array.from(group.children).forEach((regionEl) => {
-        const name = regionEl.id;
-        const lv = Number(levels[name] || 0);
-        regionEl.setAttribute('level', String(lv));
+    regions.forEach((regionEl) => {
+      const name = regionEl.id;
+      const lv = Number(levels[name] || 0);
+      regionEl.setAttribute('level', String(lv));
 
-        regionEl.addEventListener('mouseenter', (e) => {
-          showTooltip(e, name, Number(regionEl.getAttribute('level') || 0));
-        });
-        regionEl.addEventListener('mousemove', moveTooltip);
-        regionEl.addEventListener('mouseleave', hideTooltip);
-
-        if (isEditMode) {
-          regionEl.addEventListener('click', (e) => openPicker(e, '__subpage__', regionEl));
-        }
+      regionEl.addEventListener('mouseenter', (e) => {
+        showTooltip(e, name, Number(regionEl.getAttribute('level') || 0));
       });
-    }
+      regionEl.addEventListener('mousemove', moveTooltip);
+      regionEl.addEventListener('mouseleave', hideTooltip);
+
+      if (isEditMode) {
+        regionEl.addEventListener('click', (e) => openPicker(e, '__subpage__', regionEl));
+      }
+    });
 
     if (data && data.updatedAt) {
       subpageUpdatedEl.textContent = `更新于 ${data.updatedAt}`;
@@ -452,6 +473,11 @@ subpageBackdropEl.addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeSubpage();
 });
+window.addEventListener('resize', () => {
+  if (activeSubpageState && activeSubpageState.svg) {
+    applyResponsiveSvgLayout(activeSubpageState.svg);
+  }
+});
 
 function moveTooltip(e) {
   const offset = 14;
@@ -516,28 +542,49 @@ function getMotifSvg(motif) {
   }
 
   if (motif === 'world-globe') {
-    // 类似地球 emoji（🌏/🌐）的扁平几何地球纹样
+    // 铺满全屏的经纬网与大洲大洋扁平底纹
     return `
-      <svg class="motif-svg motif-world" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-        <defs>
-          <clipPath id="globe-clip">
-            <circle cx="200" cy="200" r="168"/>
-          </clipPath>
-        </defs>
-        <g opacity="0.28">
-          <circle cx="200" cy="200" r="168" fill="#5CB8FF" stroke="#1E6FB8" stroke-width="6"/>
-          <g clip-path="url(#globe-clip)">
-            <!-- 简化扁平大陆轮廓（类似地球 emoji） -->
-            <path d="M96,98 C132,82 184,86 218,110 C246,128 264,154 252,184 C238,214 198,218 176,238 C154,258 148,296 120,292 C92,288 76,244 82,204 C88,164 68,112 96,98 Z" fill="#58C97E"/>
-            <path d="M268,94 C308,96 346,128 344,168 C342,208 308,228 286,256 C268,278 270,318 244,326 C220,334 206,304 214,274 C222,244 254,226 264,196 C274,166 240,92 268,94 Z" fill="#58C97E"/>
-            <path d="M294,264 C324,256 356,274 352,302 C348,326 314,334 292,318 C276,306 274,270 294,264 Z" fill="#58C97E"/>
-            <!-- 经纬线 -->
-            <ellipse cx="200" cy="200" rx="82" ry="168" fill="none" stroke="#FFFFFF" stroke-width="4" opacity="0.55"/>
-            <line x1="200" y1="32" x2="200" y2="368" stroke="#FFFFFF" stroke-width="4" opacity="0.55"/>
-            <line x1="32" y1="200" x2="368" y2="200" stroke="#FFFFFF" stroke-width="4" opacity="0.55"/>
-            <path d="M56,124 Q200,156 344,124" fill="none" stroke="#FFFFFF" stroke-width="4" opacity="0.55"/>
-            <path d="M56,276 Q200,244 344,276" fill="none" stroke="#FFFFFF" stroke-width="4" opacity="0.55"/>
-          </g>
+      <svg class="motif-svg motif-world" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <!-- 全屏经纬线 -->
+        <g fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.52">
+          <!-- 经线 -->
+          <line x1="160" y1="0" x2="160" y2="900"/>
+          <line x1="320" y1="0" x2="320" y2="900"/>
+          <line x1="480" y1="0" x2="480" y2="900"/>
+          <line x1="640" y1="0" x2="640" y2="900"/>
+          <line x1="800" y1="0" x2="800" y2="900"/>
+          <line x1="960" y1="0" x2="960" y2="900"/>
+          <line x1="1120" y1="0" x2="1120" y2="900"/>
+          <line x1="1280" y1="0" x2="1280" y2="900"/>
+          <line x1="1440" y1="0" x2="1440" y2="900"/>
+          <!-- 纬线 -->
+          <line x1="0" y1="150" x2="1600" y2="150"/>
+          <line x1="0" y1="300" x2="1600" y2="300"/>
+          <line x1="0" y1="600" x2="1600" y2="600"/>
+          <line x1="0" y1="750" x2="1600" y2="750"/>
+        </g>
+        <!-- 赤道与南北回归线虚线 -->
+        <g fill="none" stroke="#3A8BD1" stroke-width="2" stroke-dasharray="10 8" opacity="0.32">
+          <line x1="0" y1="335" x2="1600" y2="335"/>
+          <line x1="0" y1="450" x2="1600" y2="450" stroke-width="2.6" stroke-dasharray="none" opacity="0.38"/>
+          <line x1="0" y1="565" x2="1600" y2="565"/>
+        </g>
+        <!-- 简化大洲轮廓（太平洋居中，与 world-ex 视角一致） -->
+        <g fill="#5EC47E" opacity="0.24">
+          <!-- 欧洲与亚洲 -->
+          <path d="M120,120 L540,105 L780,125 L865,175 L825,270 L740,355 L650,390 L570,350 L495,425 L430,365 L340,380 L250,330 L185,360 L110,295 L135,210 Z"/>
+          <!-- 非洲 -->
+          <path d="M135,380 L300,375 L380,455 L365,580 L285,705 L215,695 L175,560 L110,485 Z"/>
+          <!-- 大洋洲 -->
+          <path d="M685,555 L845,545 L885,645 L825,725 L695,705 L660,625 Z"/>
+          <!-- 北美洲 -->
+          <path d="M1050,115 L1420,110 L1490,210 L1390,340 L1275,385 L1210,445 L1155,415 L1120,315 L1030,225 Z"/>
+          <!-- 南美洲 -->
+          <path d="M1240,465 L1395,485 L1460,595 L1385,745 L1305,830 L1255,755 L1265,615 L1215,535 Z"/>
+          <!-- 格陵兰 -->
+          <path d="M1445,45 L1565,45 L1545,145 L1455,155 Z"/>
+          <!-- 南极洲 -->
+          <path d="M180,865 L1420,865 L1460,900 L140,900 Z"/>
         </g>
       </svg>
     `;
