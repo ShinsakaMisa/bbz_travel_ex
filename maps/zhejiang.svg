@@ -34,7 +34,6 @@
 </style>
 <text x="48" y="108" class="svg-title">浙江制霸</text>
 <text class="svg-score" x="48" y="176">分数: 0</text>
-<text x="50" y="218" class="fs22" style="opacity:0.65;">shinsakamisa.com</text>
 <g class="regions">
 	<path id="湖州" d="M368,52 h162 v130 h-190 v-98 h28 V52 Z"/>
 	<path id="嘉兴" d="M530,52 h160 v34 h46 v78 h-96 v18 h-110 V52 Z"/>

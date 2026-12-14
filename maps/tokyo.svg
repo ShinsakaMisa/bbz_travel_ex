@@ -39,7 +39,6 @@
 </style>
 <text x="42" y="96" class="svg-title">东京制霸</text>
 <text class="svg-score" x="42" y="156">分数: 0</text>
-<text x="44" y="688" class="fs20" style="opacity:0.65;">shinsakamisa.com</text>
 <g class="regions">
 	<!-- 多摩地区 -->
 	<path id="西多摩" d="M36,196 h154 v228 h-124 v-64 h-30 V196 Z"/>

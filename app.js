@@ -13,7 +13,8 @@ const MAPS = [
     data: 'data/china.json',
     regionGroupSelector: '.regions',
     scoreSelector: '.svg-score',
-    bgRgb: [239, 180, 180], // #EFB4B4
+    bgRgb: [216, 90, 90], // 加深中国红 #D85A5A
+    motif: 'china-flag',
   },
   {
     id: 'japan',
@@ -22,7 +23,8 @@ const MAPS = [
     data: 'data/japan.json',
     regionGroupSelector: '.regions',
     scoreSelector: '.svg-score',
-    bgRgb: [239, 180, 180], // #EFB4B4
+    bgRgb: [255, 255, 255], // 日本白 #FFFFFF
+    motif: 'japan-flag',
   },
   {
     id: 'world',
@@ -31,8 +33,9 @@ const MAPS = [
     data: 'data/world.json',
     regionGroupSelector: '.regions',
     scoreSelector: '.svg-score',
-    bgRgb: [186, 228, 255], // #BAE4FF
+    bgRgb: [186, 228, 255], // 世界蓝 #BAE4FF
     zoomable: true,
+    motif: 'world-globe',
   },
 ];
 
@@ -88,6 +91,7 @@ const navEl = document.getElementById('map-nav');
 const legendListEl = document.getElementById('legend-list');
 const statsEl = document.getElementById('stats-badge');
 const feedEl = document.getElementById('maps-feed');
+const bgMotifsEl = document.getElementById('page-bg-motifs');
 const tooltipEl = document.getElementById('tooltip');
 const editBarEl = document.getElementById('edit-bar');
 const pickerEl = document.getElementById('level-picker');
@@ -480,9 +484,81 @@ function closePicker() {
   activeEditContext = null;
 }
 
+function getMotifSvg(motif) {
+  if (motif === 'china-flag') {
+    // 按国旗标准 30x20 网格坐标：大星(5,5) R=3，四颗小星分别位于(10,2)(12,4)(12,7)(10,9) R=1，
+    // 每颗小星精确旋转使其一个角正对大星中心(5,5)
+    const starPath =
+      'M 0,-1 L 0.2245,-0.3090 L 0.9511,-0.3090 L 0.3633,0.1180 L 0.5878,0.8090 L 0,0.3820 L -0.5878,0.8090 L -0.3633,0.1180 L -0.9511,-0.3090 L -0.2245,-0.3090 Z';
+    return `
+      <svg class="motif-svg motif-china" viewBox="0 0 30 20" preserveAspectRatio="xMinYMin slice" aria-hidden="true">
+        <g fill="#FFDE00" opacity="0.52">
+          <path d="${starPath}" transform="translate(4.6, 5.2) scale(2.7)"/>
+          <path d="${starPath}" transform="translate(9.6, 2.2) rotate(-120.96) scale(0.95)"/>
+          <path d="${starPath}" transform="translate(11.6, 4.2) rotate(-98.13) scale(0.95)"/>
+          <path d="${starPath}" transform="translate(11.6, 7.2) rotate(-74.05) scale(0.95)"/>
+          <path d="${starPath}" transform="translate(9.6, 9.2) rotate(-51.34) scale(0.95)"/>
+        </g>
+      </svg>
+    `;
+  }
+
+  if (motif === 'japan-flag') {
+    // 日之丸：白底中央红色正圆
+    return `
+      <svg class="motif-svg motif-japan" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <circle cx="150" cy="100" r="64" fill="#BC002D" opacity="0.26"/>
+      </svg>
+    `;
+  }
+
+  if (motif === 'world-globe') {
+    // 类似地球 emoji（🌏/🌐）的扁平几何地球纹样
+    return `
+      <svg class="motif-svg motif-world" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs>
+          <clipPath id="globe-clip">
+            <circle cx="200" cy="200" r="168"/>
+          </clipPath>
+        </defs>
+        <g opacity="0.28">
+          <circle cx="200" cy="200" r="168" fill="#5CB8FF" stroke="#1E6FB8" stroke-width="6"/>
+          <g clip-path="url(#globe-clip)">
+            <!-- 简化扁平大陆轮廓（类似地球 emoji） -->
+            <path d="M96,98 C132,82 184,86 218,110 C246,128 264,154 252,184 C238,214 198,218 176,238 C154,258 148,296 120,292 C92,288 76,244 82,204 C88,164 68,112 96,98 Z" fill="#58C97E"/>
+            <path d="M268,94 C308,96 346,128 344,168 C342,208 308,228 286,256 C268,278 270,318 244,326 C220,334 206,304 214,274 C222,244 254,226 264,196 C274,166 240,92 268,94 Z" fill="#58C97E"/>
+            <path d="M294,264 C324,256 356,274 352,302 C348,326 314,334 292,318 C276,306 274,270 294,264 Z" fill="#58C97E"/>
+            <!-- 经纬线 -->
+            <ellipse cx="200" cy="200" rx="82" ry="168" fill="none" stroke="#FFFFFF" stroke-width="4" opacity="0.55"/>
+            <line x1="200" y1="32" x2="200" y2="368" stroke="#FFFFFF" stroke-width="4" opacity="0.55"/>
+            <line x1="32" y1="200" x2="368" y2="200" stroke="#FFFFFF" stroke-width="4" opacity="0.55"/>
+            <path d="M56,124 Q200,156 344,124" fill="none" stroke="#FFFFFF" stroke-width="4" opacity="0.55"/>
+            <path d="M56,276 Q200,244 344,276" fill="none" stroke="#FFFFFF" stroke-width="4" opacity="0.55"/>
+          </g>
+        </g>
+      </svg>
+    `;
+  }
+
+  return '';
+}
+
+function renderPageMotifs() {
+  if (!bgMotifsEl) return;
+  bgMotifsEl.innerHTML = '';
+  MAPS.forEach((m) => {
+    if (!m.motif) return;
+    const layer = document.createElement('div');
+    layer.className = `page-motif page-motif-${m.id}`;
+    layer.dataset.mapId = m.id;
+    layer.innerHTML = getMotifSvg(m.motif);
+    bgMotifsEl.appendChild(layer);
+  });
+}
+
 async function renderMapSection(config) {
   const section = document.createElement('section');
-  section.className = 'map-section';
+  section.className = `map-section map-section-${config.id}`;
   section.id = `section-${config.id}`;
 
   const zoomHtml = config.zoomable
@@ -825,11 +901,13 @@ btnExitEdit.addEventListener('click', () => {
   window.location.href = nextUrl.toString();
 });
 
-// 随滚动在相邻地图主题背景色之间平滑渐变（如日本红 -> 全球蓝）
+// 随滚动在相邻地图主题背景色与全屏国旗/地球底纹之间平滑渐变
 function setupScrollBackground() {
   const sections = MAPS.map((m) => ({
+    id: m.id,
     el: document.getElementById(`section-${m.id}`),
-    rgb: m.bgRgb || [239, 180, 180],
+    motifEl: bgMotifsEl ? bgMotifsEl.querySelector(`.page-motif[data-map-id="${m.id}"]`) : null,
+    rgb: m.bgRgb || [216, 90, 90],
   })).filter((item) => item.el);
 
   if (!sections.length) return;
@@ -842,17 +920,22 @@ function setupScrollBackground() {
     const anchors = sections.map((s) => {
       const rect = s.el.getBoundingClientRect();
       return {
+        id: s.id,
         center: window.scrollY + rect.top + rect.height * 0.5,
         rgb: s.rgb,
+        motifEl: s.motifEl,
       };
     });
 
+    const weights = new Map(anchors.map((a) => [a.id, 0]));
     let rgb = anchors[0].rgb;
 
     if (viewCenter <= anchors[0].center) {
       rgb = anchors[0].rgb;
+      weights.set(anchors[0].id, 1);
     } else if (viewCenter >= anchors[anchors.length - 1].center) {
       rgb = anchors[anchors.length - 1].rgb;
+      weights.set(anchors[anchors.length - 1].id, 1);
     } else {
       for (let i = 0; i < anchors.length - 1; i++) {
         const a = anchors[i];
@@ -865,13 +948,21 @@ function setupScrollBackground() {
             Math.round(a.rgb[1] + (b.rgb[1] - a.rgb[1]) * t),
             Math.round(a.rgb[2] + (b.rgb[2] - a.rgb[2]) * t),
           ];
+          weights.set(a.id, 1 - t);
+          weights.set(b.id, t);
           break;
         }
       }
     }
 
+    anchors.forEach((a) => {
+      if (a.motifEl) {
+        a.motifEl.style.opacity = String(weights.get(a.id) || 0);
+      }
+    });
+
     document.documentElement.style.setProperty('--bg-color', `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`);
-    document.documentElement.style.setProperty('--topbar-bg', `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0.92)`);
+    document.documentElement.style.setProperty('--topbar-bg', `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0.9)`);
   };
 
   const onScroll = () => {
@@ -890,6 +981,7 @@ function setupScrollBackground() {
 async function init() {
   renderSharedLegend();
   renderNav();
+  renderPageMotifs();
   await Promise.all(MAPS.map((m) => renderMapSection(m)));
   updateAllStats();
   setupScrollSpy();

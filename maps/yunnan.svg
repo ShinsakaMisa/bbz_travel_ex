@@ -34,7 +34,6 @@
 </style>
 <text x="640" y="756" class="svg-title">云南制霸</text>
 <text class="svg-score" x="640" y="818">分数: 0</text>
-<text x="42" y="820" class="fs22" style="opacity:0.65;">shinsakamisa.com</text>
 <g class="regions">
 	<path id="迪庆" d="M120,44 h160 v130 h-90 v-30 h-70 V44 Z"/>
 	<path id="怒江" d="M72,144 h118 v220 h-118 V144 Z"/>
