@@ -148,6 +148,53 @@ function setActiveNav(activeId) {
 
 let navClickLockId = null;
 let navClickLockTimer = null;
+let smoothScrollRafId = null;
+
+function cancelSmoothScroll() {
+  if (smoothScrollRafId !== null) {
+    window.cancelAnimationFrame(smoothScrollRafId);
+    smoothScrollRafId = null;
+  }
+}
+
+function smoothScrollTo(targetY, onComplete) {
+  cancelSmoothScroll();
+  const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  const endY = Math.max(0, Math.min(targetY, maxScroll));
+  const startY = window.scrollY;
+  const delta = endY - startY;
+
+  if (Math.abs(delta) < 2) {
+    window.scrollTo(0, endY);
+    if (onComplete) onComplete();
+    return;
+  }
+
+  const duration = Math.min(820, Math.max(460, Math.abs(delta) * 0.42));
+  const startTime = performance.now();
+
+  const easeInOutCubic = (t) =>
+    t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+  const step = (now) => {
+    const elapsed = now - startTime;
+    const progress = Math.min(1, elapsed / duration);
+    const eased = easeInOutCubic(progress);
+    window.scrollTo(0, startY + delta * eased);
+
+    if (progress < 1) {
+      smoothScrollRafId = window.requestAnimationFrame(step);
+    } else {
+      smoothScrollRafId = null;
+      if (onComplete) onComplete();
+    }
+  };
+
+  smoothScrollRafId = window.requestAnimationFrame(step);
+}
+
+window.addEventListener('wheel', cancelSmoothScroll, { passive: true });
+window.addEventListener('touchstart', cancelSmoothScroll, { passive: true });
 
 function renderNav() {
   navEl.innerHTML = '';
@@ -162,20 +209,22 @@ function renderNav() {
       const target = document.getElementById(`section-${m.id}`);
       if (!target) return;
 
-      // 点击后立即高亮，并在平滑滚动期间锁定，避免途经其他地图时误切
+      // 点击后立即高亮，并在丝滑滚动动画期间锁定，避免途经其他地图时误切
       setActiveNav(m.id);
       navClickLockId = m.id;
       if (navClickLockTimer) clearTimeout(navClickLockTimer);
-      navClickLockTimer = setTimeout(() => {
-        navClickLockId = null;
-      }, 700);
 
       const topbarEl = document.querySelector('.topbar');
       const topbarHeight = topbarEl ? topbarEl.getBoundingClientRect().height : 0;
       const cssMarginTop = Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
       const offset = Math.max(cssMarginTop, topbarHeight + 14);
       const top = target.getBoundingClientRect().top + window.scrollY - offset;
-      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+
+      smoothScrollTo(top, () => {
+        navClickLockTimer = setTimeout(() => {
+          navClickLockId = null;
+        }, 80);
+      });
     });
     navEl.appendChild(a);
   });
